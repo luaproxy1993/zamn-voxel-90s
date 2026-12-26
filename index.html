@@ -3,512 +3,1243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23140e1c'/><text x='16' y='24' font-size='22' text-anchor='middle'>🧟</text></svg>" />
-  <title>ZOMBIES ATE MY BLOCK! · 90s 竖屏双摇杆 HD-2D</title>
+  <title>ZOMBIES ATE MY BLOCK! · 1994 VHS HI-FI EDITION</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='22' y='5' rx='2' fill='%231a1a21' stroke='%23efe5cc' stroke-width='2'/%3E%3Ccircle cx='10' cy='16' r='4' fill='%23efe5cc'/%3E%3Ccircle cx='22' cy='16' r='4' fill='%23efe5cc'/%3E%3Crect x='4' y='21' width='24' height='3' fill='%23d93829'/%3E%3C/svg%3E" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --abs-dark: #141418;
+      --abs-body: #1d1d23;
+      --abs-mid: #272730;
+      --abs-edge-hi: #3f3f4d;
+      --abs-edge-lo: #0a0a0d;
+      --paper-cream: #efe5cc;
+      --paper-aged: #dfd0ac;
+      --ink-dark: #171512;
+      --vhs-red: #d93829;
+      --vhs-ochre: #e6a623;
+      --vhs-teal: #1f7a73;
+      --vhs-blue: #2454a3;
+      --vhs-plum: #7c2348;
+      --osd-white: #f4f6f0;
+      --osd-green: #7cff7a;
+      --osd-amber: #ffd24c;
+      --osd-red: #ff4a3d;
+      --vcr-blue: #0e2466;
+      --vcr-blue-deep: #091744;
+      --mono: 'Courier New', 'Lucida Console', ui-monospace, Menlo, Consolas, monospace;
+      --display: Impact, 'Arial Narrow', 'Haettenschweiler', 'Franklin Gothic Condensed', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     html, body {
-      width: 100%; height: 100%; height: 100dvh; overflow: hidden;
-      overscroll-behavior: none;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(255, 0, 153, 0.22), transparent 46%),
-        radial-gradient(circle at 80% 82%, rgba(0, 245, 212, 0.16), transparent 48%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px),
-        #090613;
-      color: #fff;
-      font-family: 'Impact', 'Arial Black', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0c0c0f;
+      font-family: var(--mono);
+      color: var(--osd-white);
       touch-action: none;
     }
 
-    /* ===== PORTRAIT-FIRST ARCADE SHELL ===== */
+    /* ================================================================
+       DESKTOP 9:16 CRT TV / VCR COMBO UNIT SHELL
+       ================================================================ */
     #arcade-shell {
-      position: fixed; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      padding: 0;
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e0e12;
+    }
+
+    #vcr-combo-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 10px;
+      background: linear-gradient(180deg, #272730 0%, #1c1c22 50%, #15151a 100%);
+      border-top: 2px solid #444452;
+      border-left: 2px solid #33333e;
+      border-right: 2px solid #101015;
+      border-bottom: 3px solid #08080b;
+      border-radius: 6px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.08);
     }
 
     #arcade-stage {
       position: relative;
-      width: 100%; height: 100%;
+      width: min(100vw, calc((100dvh - 82px) * 9 / 16));
+      height: calc(100dvh - 82px);
+      max-width: 100vw;
+      max-height: 100dvh;
       overflow: hidden;
-      background: #100b1e;
+      background: #0b0b0e;
+      border: 3px solid #08080a;
+      box-shadow: inset 0 0 0 1px #2f2f39;
+      border-radius: 3px;
     }
 
-    /* Desktop / Landscape defaults to crisp 9:16 Portrait Arcade Frame */
-    @media (min-width: 681px) and (min-aspect-ratio: 4/5) {
-      body:not(.widescreen-mode) #arcade-shell {
-        padding: 12px;
+    /* Bottom Physical VCR Deck Strip on Desktop 9:16 Combo Unit */
+    #vcr-deck-strip {
+      width: 100%;
+      height: 46px;
+      margin-top: 8px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #141419;
+      border-top: 1px solid #2d2d37;
+      border-bottom: 1px solid #070709;
+      border-radius: 2px;
+    }
+    .vcr-brand {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.8px; color: #b8b8c4; white-space: nowrap;
+    }
+    .vcr-pwr-led {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--vhs-red);
+      border: 1px solid #59110a;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .vcr-slot {
+      flex: 1;
+      max-width: 170px;
+      height: 22px;
+      background: #0a0a0d;
+      border-top: 2px solid #050507;
+      border-bottom: 1px solid #2e2e38;
+      border-left: 1px solid #18181f;
+      border-right: 1px solid #18181f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      position: relative;
+    }
+    .vcr-slot-label {
+      font-size: 8px; font-weight: 700; letter-spacing: 1.5px; color: #6e6e7d;
+    }
+    .vcr-slot-stripes {
+      display: flex; gap: 2px; height: 10px;
+    }
+    .vcr-slot-stripes span { width: 3px; height: 100%; display: block; }
+    .vcr-deck-btn {
+      background: #23232c;
+      color: #dedee6;
+      border-top: 1px solid #484858;
+      border-left: 1px solid #353542;
+      border-right: 1px solid #0e0e12;
+      border-bottom: 2px solid #09090c;
+      padding: 4px 7px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .vcr-deck-btn:active {
+      border-top-color: #101015;
+      border-bottom-width: 1px;
+      transform: translateY(1px);
+    }
+
+    /* Mobile & narrow screens: full-bleed viewport, hide desktop combo bezel */
+    @media (max-width: 560px) {
+      #vcr-combo-frame {
+        width: 100vw; height: 100dvh; padding: 0; border: none; border-radius: 0; box-shadow: none; background: #000;
       }
-      body:not(.widescreen-mode) #arcade-stage {
-        height: min(96dvh, 920px);
-        width: auto;
-        aspect-ratio: 9 / 16;
-        max-width: 96vw;
-        border-radius: 20px;
-        border: 3px solid #2b1846;
-        box-shadow:
-          0 0 0 2px #ff0099,
-          0 0 38px rgba(255, 0, 153, 0.28),
-          0 0 84px rgba(0, 245, 212, 0.14),
-          0 18px 50px rgba(0, 0, 0, 0.78);
+      #arcade-stage {
+        width: 100vw; height: 100dvh; border: none; border-radius: 0; box-shadow: none;
       }
+      #vcr-deck-strip { display: none !important; }
     }
 
-    /* Subtle CRT scanline sheen on bezel (non-blocking) */
-    #arcade-stage::after {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none; z-index: 40;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.05) 0px,
-        rgba(0, 0, 0, 0.05) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      opacity: 0.35;
+    /* Widescreen override */
+    body.widescreen-mode #vcr-combo-frame {
+      width: 100vw; height: 100dvh; padding: 0; border: none; border-radius: 0; box-shadow: none; background: #000;
+    }
+    body.widescreen-mode #arcade-stage {
+      width: 100vw; height: 100dvh; max-width: 100vw; border: none; border-radius: 0; box-shadow: none;
+    }
+    body.widescreen-mode #vcr-deck-strip { display: none; }
+
+    #game-canvas { display: block; width: 100%; height: 100%; }
+
+    /* ================================================================
+       SUBTLE STATIC CRT SCANLINE & VHS TRACKING GLITCH (ZERO FPS COST)
+       ================================================================ */
+    #vhs-crt-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 9;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.38);
     }
 
-    #game-canvas {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      display: block; cursor: crosshair;
+    #vhs-tracking-glitch {
+      position: absolute; inset: 0; pointer-events: none; z-index: 45;
+      opacity: 0;
+      background:
+        linear-gradient(180deg,
+          transparent 0%,
+          transparent 18%,
+          rgba(255, 255, 255, 0.22) 19%,
+          rgba(0, 0, 0, 0.55) 21%,
+          transparent 23%,
+          transparent 66%,
+          rgba(244, 246, 240, 0.26) 67%,
+          rgba(20, 20, 24, 0.6) 69%,
+          transparent 72%,
+          transparent 100%
+        );
+      transition: opacity 0.08s linear;
+    }
+    #vhs-tracking-glitch.active {
+      opacity: 1;
+      animation: vhsTrackShift 0.2s steps(4) 1;
+    }
+    @keyframes vhsTrackShift {
+      0%   { transform: translateY(-6px) skewX(-2deg); }
+      33%  { transform: translateY(5px) skewX(3deg); }
+      66%  { transform: translateY(-3px) skewX(-1deg); }
+      100% { transform: translateY(0) skewX(0); }
     }
 
-    /* ===== SLIM PORTRAIT-FIRST HUD ===== */
+    /* ================================================================
+       IN-GAME HUD: AUTHENTIC 1994 VCR CRT ON-SCREEN DISPLAY (OSD)
+       ================================================================ */
     #hud {
-      position: absolute; inset: 0;
-      pointer-events: none; z-index: 12;
-      display: none;
-    }
-    .hud-panel {
-      background: rgba(14, 10, 28, 0.84);
-      border: 2px solid #140e1c;
-      box-shadow: 0 0 0 1.5px #ff0099, 3px 3px 0 #140e1c;
-      border-radius: 9px;
-      padding: 5px 8px;
-      pointer-events: auto;
-      backdrop-filter: blur(4px);
+      position: absolute; inset: 0; pointer-events: none; z-index: 12;
+      font-family: var(--mono);
     }
 
-    /* Top-Left: Compact HP + Score + Active Weapon + Keys */
+    .osd-text {
+      color: var(--osd-white);
+      text-shadow: 1.5px 1.5px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+      letter-spacing: 0.4px;
+    }
+
+    /* Top-Left VCR OSD Block */
     #hud-tl {
-      position: absolute;
-      top: calc(8px + env(safe-area-inset-top));
-      left: calc(8px + env(safe-area-inset-left));
-      display: flex; flex-direction: column; gap: 4px;
-      width: min(206px, 53%);
+      position: absolute; top: 7px; left: 7px;
+      display: flex; flex-direction: column; gap: 3px;
+      pointer-events: none;
+      max-width: 56%;
     }
-    .hp-row { display: flex; align-items: center; gap: 4px; }
-    .hp-hearts { font-size: 13px; letter-spacing: 0.5px; text-shadow: 1px 1px 0 #000; line-height: 1; }
+
+    .vcr-osd-line {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; line-height: 1.1;
+    }
+    .osd-play-ind {
+      color: var(--osd-green);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+    .osd-counter {
+      color: var(--osd-white);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+    }
+    .osd-ch {
+      color: var(--osd-amber);
+      font-weight: 900;
+    }
+
+    .hp-row {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 1px;
+    }
+    .hp-tag {
+      font-size: 10px; font-weight: 900; color: var(--osd-white);
+    }
+    .hp-hearts {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid #3c3c48;
+      padding: 2px 3px;
+    }
+    .hp-seg {
+      width: 11px; height: 9px;
+      background: var(--osd-green);
+      border-top: 1px solid rgba(255,255,255,0.45);
+      border-bottom: 1px solid rgba(0,0,0,0.5);
+    }
+    .hp-seg.warn { background: var(--osd-amber); }
+    .hp-seg.crit { background: var(--osd-red); }
+    .hp-seg.empty { background: #26262e; border-top-color: #16161b; }
+
     .score-pill {
-      margin-left: auto; font-family: monospace; font-size: 12px; font-weight: 900;
-      color: #ffe135; text-shadow: 1px 1px 0 #000;
+      font-size: 12px; font-weight: 900;
+      color: var(--osd-amber);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
     }
+
     .weapon-readout {
       display: flex; align-items: center; gap: 5px;
-      font-size: 11px; font-family: 'Arial Black', 'PingFang SC', sans-serif;
+      font-size: 10.5px; font-weight: 700;
     }
-    #active-weapon-icon { font-size: 14px; line-height: 1; }
     .weapon-badge {
-      background: #ff0099; color: #140e1c; padding: 1px 5px; border-radius: 4px;
-      font-size: 11px; font-weight: 900; border: 1.5px solid #140e1c;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 118px;
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 900;
+      border-left: 3px solid var(--vhs-red);
+      text-shadow: none;
     }
     .ammo-num {
-      margin-left: auto; font-family: monospace; font-size: 13px; font-weight: 900;
-      color: #00f5d4;
+      color: var(--osd-green);
+      font-weight: 900;
+      font-size: 11px;
     }
+
     .keys-row {
-      display: flex; align-items: center; gap: 5px; font-size: 10px;
-      font-family: monospace; color: #cbd5e1;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 700;
     }
     .key-chip {
-      padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.2); font-weight: 700;
+      padding: 1px 4px;
+      background: rgba(15, 15, 20, 0.78);
+      border: 1px solid #484856;
+      color: #7c7c8c;
+      font-size: 9.5px;
+      text-shadow: none;
     }
-    .key-chip.has-gold { background: #facc15; color: #140e1c; border-color: #fff; }
-    .key-chip.has-cyan { background: #00f5d4; color: #140e1c; border-color: #fff; }
+    .key-chip.has-gold {
+      background: var(--vhs-ochre);
+      border-color: #fff2c2;
+      color: var(--ink-dark);
+      font-weight: 900;
+    }
+    .key-chip.has-cyan {
+      background: var(--vhs-teal);
+      border-color: #b7fff5;
+      color: #f4f6f0;
+      font-weight: 900;
+    }
+    #enemy-count {
+      color: var(--osd-red);
+      font-weight: 900;
+      font-size: 10.5px;
+    }
 
-    /* Top-Right: Compact Radar (72x72) + Rescue Counter + Mini Controls */
+    /* Top-Right Camcorder Viewfinder Radar & VCR Mini-Buttons */
     #hud-tr {
-      position: absolute;
-      top: calc(8px + env(safe-area-inset-top));
-      right: calc(8px + env(safe-area-inset-right));
-      display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+      position: absolute; top: 7px; right: 7px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+      pointer-events: auto;
     }
+
     .radar-wrap {
-      display: flex; align-items: center; gap: 6px;
-      padding: 4px 6px;
-      box-shadow: 0 0 0 1.5px #00f5d4, 3px 3px 0 #140e1c;
-    }
-    #radar-canvas {
-      width: 72px; height: 72px; border-radius: 5px;
-      background: #091318; border: 1.5px solid #00f5d4;
-      image-rendering: pixelated; flex-shrink: 0;
+      display: flex; align-items: flex-start; gap: 6px;
+      pointer-events: none;
     }
     .stage-meta {
-      display: flex; flex-direction: column; gap: 2px; text-align: right;
-      min-width: 70px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+      text-align: right;
     }
     .tape-tag {
-      font-family: monospace; font-size: 9px; color: #ffe135;
-      background: #3b1d5a; padding: 1px 4px; border-radius: 3px; align-self: flex-end;
+      font-size: 9.5px; font-weight: 900;
+      color: var(--ink-dark);
+      background: var(--paper-cream);
+      padding: 1px 4px;
+      border-right: 3px solid var(--vhs-red);
+      text-shadow: none;
+      letter-spacing: 0.6px;
     }
-    .stage-name { font-size: 11px; color: #fff; text-shadow: 1px 1px 0 #000; white-space: nowrap; }
+    .stage-name {
+      font-size: 11px; font-weight: 900; color: var(--osd-white);
+    }
     .saved-counter {
-      font-size: 13px; color: #39ff14; text-shadow: 1px 1px 0 #000;
-      font-family: monospace; font-weight: 900; white-space: nowrap;
+      font-size: 10.5px; font-weight: 900; color: var(--osd-green);
     }
     .portal-status {
-      font-size: 9px; font-family: monospace; padding: 1px 4px; border-radius: 3px;
-      background: rgba(255,255,255,0.1); color: #cbd5e1; white-space: nowrap;
+      font-size: 9px; font-weight: 700; color: #c7c7d2;
     }
     .portal-status.open {
-      background: #00f5d4; color: #140e1c; font-weight: 900;
-      animation: pulse 0.7s infinite alternate;
+      color: var(--osd-amber);
+      font-weight: 900;
     }
-    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-    .hud-btns { display: flex; gap: 5px; pointer-events: auto; }
+    /* Camcorder Viewfinder Radar Frame */
+    .viewfinder-box {
+      position: relative;
+      padding: 3px;
+      background: rgba(6, 18, 10, 0.86);
+      border: 1px solid #2b6b3e;
+    }
+    .viewfinder-box::before,
+    .viewfinder-box::after {
+      content: ''; position: absolute; width: 7px; height: 7px; pointer-events: none;
+    }
+    .viewfinder-box::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--osd-green);
+      border-left: 2px solid var(--osd-green);
+    }
+    .viewfinder-box::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--osd-green);
+      border-right: 2px solid var(--osd-green);
+    }
+    #radar-canvas {
+      display: block;
+      width: 72px; height: 72px;
+      image-rendering: pixelated;
+    }
+
+    /* Physical VCR Mini Transport Buttons */
+    .hud-btns {
+      display: flex; gap: 3px;
+      pointer-events: auto;
+    }
     .icon-btn {
-      background: rgba(14, 10, 28, 0.86); color: #fff;
-      border: 1.5px solid #00f5d4; border-radius: 7px;
-      min-width: 29px; height: 28px; padding: 0 6px;
-      cursor: pointer; font-size: 12px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; gap: 3px;
-      box-shadow: 2px 2px 0 #140e1c;
+      background: var(--abs-body);
+      color: var(--osd-white);
+      border-top: 1px solid var(--abs-edge-hi);
+      border-left: 1px solid #32323e;
+      border-right: 1px solid var(--abs-edge-lo);
+      border-bottom: 2px solid var(--abs-edge-lo);
+      height: 24px;
+      min-width: 28px;
+      padding: 0 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     }
-    .icon-btn:active { transform: translateY(1px); }
-    #btn-layout { font-family: 'PingFang SC', sans-serif; font-size: 10px; border-color: #ffe135; color: #ffe135; }
-
-    /* Auto-Fading Stage Toast Banner */
-    #toast-banner {
-      position: absolute; top: calc(122px + env(safe-area-inset-top)); left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      background: rgba(255, 0, 153, 0.94); color: #fff;
-      border: 2px solid #140e1c; box-shadow: 3px 3px 0 #140e1c;
-      padding: 5px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 900; letter-spacing: 0.5px;
-      text-align: center; max-width: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+    .icon-btn:active {
+      border-top-color: var(--abs-edge-lo);
+      border-bottom-width: 1px;
+      transform: translateY(1px);
     }
-    #toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .icon-btn.tape-btn {
+      background: #24211b;
+      color: var(--paper-cream);
+      border-top-color: #574e3d;
+      font-size: 10px;
+    }
+    #btn-layout { display: none; }
+    body.widescreen-mode #btn-layout { display: inline-flex; font-size: 9.5px; }
 
-    /* Boss HP Bar */
+    /* Boss Bar: VCR REC WARNING OSD */
     #boss-bar-wrap {
-      position: absolute; top: calc(122px + env(safe-area-inset-top)); left: 50%;
-      transform: translateX(-50%);
-      width: min(300px, 84%); display: none;
-      background: rgba(16, 12, 32, 0.92); border: 2px solid #ff0099;
-      border-radius: 8px; padding: 5px 8px;
+      position: absolute; top: 88px; left: 50%; transform: translateX(-50%);
+      width: min(86%, 320px);
+      display: none;
+      pointer-events: none;
+      background: rgba(12, 12, 16, 0.88);
+      border: 1.5px solid var(--vhs-red);
+      padding: 3px 6px 5px;
     }
-    #boss-label { font-size: 11px; color: #ffe135; margin-bottom: 3px; text-align: center; }
-    #boss-bar-bg { width: 100%; height: 10px; background: #1e1b2e; border-radius: 4px; overflow: hidden; }
-    #boss-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ff006e, #ffe135); }
+    #boss-label {
+      font-size: 10px; font-weight: 900; color: var(--osd-amber);
+      letter-spacing: 0.8px; margin-bottom: 3px;
+      display: flex; justify-content: space-between;
+    }
+    #boss-bar-bg {
+      width: 100%; height: 9px;
+      background: #221014;
+      border: 1px solid #591c22;
+    }
+    #boss-bar-fill {
+      height: 100%; width: 100%;
+      background: repeating-linear-gradient(90deg, var(--vhs-red) 0 10px, #ff6c47 10px 12px);
+      transition: width 0.1s linear;
+    }
 
-    /* ===== COMPACT 2x5 ALL-10-WEAPON BAR (ZERO CLIPPING!) ===== */
+    /* VCR OSD Toast Banner */
+    #toast-banner {
+      position: absolute;
+      top: 112px; left: 50%; transform: translateX(-50%);
+      max-width: 92%;
+      padding: 4px 10px;
+      background: rgba(10, 14, 24, 0.9);
+      border-left: 4px solid var(--osd-green);
+      border-right: 1px solid #3c4559;
+      border-top: 1px solid #3c4559;
+      border-bottom: 1px solid #06080d;
+      color: var(--osd-white);
+      font-size: 11px; font-weight: 900;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s linear;
+      z-index: 16;
+    }
+    #toast-banner.show { opacity: 1; }
+
+    /* ================================================================
+       10-WEAPON DOCK: TACTILE 2x5 VCR MECHANICAL SELECTOR BANK
+       ================================================================ */
     #weapon-strip {
       position: absolute;
-      bottom: calc(6px + env(safe-area-inset-bottom));
-      left: 50%; transform: translateX(-50%);
-      width: calc(100% - 14px); max-width: 440px;
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      bottom: 6px; left: 6px; right: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
+      padding: 4px;
+      background: #121216;
+      border-top: 1px solid #353542;
+      border-left: 1px solid #262630;
+      border-right: 1px solid #08080a;
+      border-bottom: 2px solid #050507;
       pointer-events: auto;
-      background: rgba(14, 10, 28, 0.9);
-      border: 2px solid #140e1c; box-shadow: 0 0 0 1.5px #ffe135, 3px 3px 0 #140e1c;
-      border-radius: 10px; padding: 4px 5px;
-      z-index: 20;
+      z-index: 15;
     }
     .w-slot {
-      position: relative; height: 30px;
-      background: rgba(255,255,255,0.07); border: 1.5px solid #334155;
-      border-radius: 6px; padding: 0 4px;
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; transition: transform 0.08s, border-color 0.08s, background 0.08s;
+      position: relative;
+      height: 40px;
+      background: linear-gradient(180deg, #272730 0%, #1c1c23 100%);
+      border-top: 1.5px solid #454554;
+      border-left: 1px solid #333340;
+      border-right: 1px solid #0d0d11;
+      border-bottom: 2.5px solid #08080b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 1px 2px;
+      overflow: hidden;
+    }
+    .w-slot::after {
+      /* Physical hardware LED indicator dot */
+      content: '';
+      position: absolute;
+      top: 3px; right: 3px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #332020;
+      border: 1px solid #140c0c;
     }
     .w-slot.active {
-      background: rgba(255, 0, 153, 0.42); border-color: #ffe135;
-      box-shadow: 0 0 8px rgba(255, 225, 53, 0.55);
-      transform: translateY(-1px);
+      background: linear-gradient(180deg, #32323d 0%, #23232c 100%);
+      border-top: 1.5px solid var(--paper-cream);
+      border-bottom: 2px solid var(--vhs-red);
+      transform: translateY(1px);
     }
-    .w-slot.empty { opacity: 0.36; }
-    .w-key { font-family: monospace; font-size: 9px; color: #ffe135; font-weight: 900; opacity: 0.9; }
-    .w-ico { font-size: 15px; line-height: 1; }
-    .w-amt { font-family: monospace; font-size: 10px; color: #00f5d4; font-weight: 900; }
+    .w-slot.active::after {
+      background: var(--vhs-red);
+      border-color: #ff9a8a;
+    }
+    .w-slot.empty {
+      opacity: 0.42;
+    }
+    .w-key {
+      position: absolute;
+      top: 2px; left: 2px;
+      background: var(--paper-aged);
+      color: var(--ink-dark);
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 1px 2.5px;
+      letter-spacing: -0.2px;
+    }
+    .w-slot.active .w-key {
+      background: var(--vhs-ochre);
+    }
+    .w-ico {
+      font-size: 16px;
+      line-height: 1;
+      margin-top: 3px;
+    }
+    .w-amt {
+      font-size: 9px;
+      font-weight: 900;
+      color: var(--osd-green);
+      line-height: 1;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .w-slot.active .w-amt {
+      color: var(--osd-amber);
+    }
 
-    /* Widescreen override: single-row 10-slot dock */
-    body.widescreen-mode #weapon-strip {
-      width: auto; max-width: 96%;
-      grid-template-columns: repeat(10, minmax(54px, 60px));
-      gap: 5px; padding: 5px 7px;
-    }
-    body.widescreen-mode .w-slot {
-      height: 44px; flex-direction: column; justify-content: center; padding: 2px;
-    }
-    body.widescreen-mode .w-key { position: absolute; top: 2px; left: 4px; }
-    body.widescreen-mode #radar-canvas { width: 96px; height: 96px; }
-    body.widescreen-mode #hud-tl { width: 250px; }
-
-    /* ===== PORTRAIT DUAL-STICK CONTROLS ===== */
+    /* ================================================================
+       DUAL-STICK CONTROLS: MATTE-CHARCOAL VCR JOG-SHUTTLE DIALS
+       ================================================================ */
     #dual-stick-controls {
-      position: absolute; inset: 0;
-      pointer-events: none; z-index: 16;
-      display: none;
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 100px;
+      height: 185px;
+      pointer-events: none;
+      z-index: 14;
     }
+
     .stick-base {
       position: absolute;
-      bottom: calc(96px + env(safe-area-inset-bottom));
-      width: 116px; height: 116px;
+      bottom: 4px;
+      width: 104px; height: 104px;
       border-radius: 50%;
       pointer-events: auto;
-      display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
-      touch-action: none;
+      /* Embossed VCR jog-shuttle dial tick ring */
+      background:
+        radial-gradient(circle at center, #18181e 0 36%, #23232c 37% 54%, transparent 55%),
+        repeating-conic-gradient(from 0deg, rgba(240, 230, 204, 0.22) 0deg 3deg, rgba(20, 20, 26, 0.82) 3deg 15deg);
+      border: 2.5px solid #3c3c4a;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 3px 0 #09090c;
+      opacity: 0.88;
     }
-    /* Directional subtle crosshairs inside stick ring */
-    .stick-base::before {
-      content: ''; position: absolute; inset: 14px; border-radius: 50%;
-      border: 1px dashed rgba(255,255,255,0.18); pointer-events: none;
-    }
-    .stick-label {
-      position: absolute; bottom: 8px;
-      font-family: monospace; font-size: 10px; font-weight: 900; letter-spacing: 1.5px;
-      pointer-events: none; opacity: 0.85; text-shadow: 0 1px 3px #000;
-    }
-    #stick-move {
-      left: calc(16px + env(safe-area-inset-left));
-      border: 2.5px solid rgba(0, 245, 212, 0.62);
-      background: radial-gradient(circle, rgba(0, 245, 212, 0.14), rgba(10, 14, 28, 0.42));
-      box-shadow: 0 0 18px rgba(0, 245, 212, 0.22), inset 0 0 14px rgba(0, 245, 212, 0.12);
-    }
-    #stick-move .stick-label { color: #00f5d4; }
-    #stick-move.active {
-      border-color: #00f5d4;
-      box-shadow: 0 0 26px rgba(0, 245, 212, 0.55), inset 0 0 18px rgba(0, 245, 212, 0.25);
-    }
+    #stick-move { left: 14px; }
+    #stick-aim  { right: 14px; }
 
-    #stick-aim {
-      right: calc(16px + env(safe-area-inset-right));
-      border: 2.5px solid rgba(255, 0, 153, 0.68);
-      background: radial-gradient(circle, rgba(255, 0, 153, 0.16), rgba(20, 10, 28, 0.44));
-      box-shadow: 0 0 18px rgba(255, 0, 153, 0.24), inset 0 0 14px rgba(255, 0, 153, 0.14);
+    .stick-base.active {
+      border-color: var(--paper-cream);
+      opacity: 0.98;
     }
-    #stick-aim .stick-label { color: #ff55bb; }
-    #stick-aim.active, #stick-aim.firing {
-      border-color: #ff2a9d;
-      box-shadow: 0 0 28px rgba(255, 0, 153, 0.65), inset 0 0 18px rgba(255, 0, 153, 0.28);
+    .stick-base.firing {
+      border-color: var(--vhs-red);
     }
 
     .stick-knob {
-      width: 48px; height: 48px; border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 44px; height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #484857 0%, #262630 55%, #15151b 100%);
+      border: 2px solid #59596b;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.7);
       pointer-events: none;
-      border: 2.5px solid #140e1c;
-      will-change: transform;
     }
-    #knob-move {
-      background: radial-gradient(circle at 35% 32%, #d4fff9, #00f5d4 58%, #009c8a);
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.8), 0 3px 6px rgba(0,0,0,0.6);
-    }
-    #knob-aim {
-      background: radial-gradient(circle at 35% 32%, #fff3b0, #ff2a9d 58%, #b50068);
-      box-shadow: 0 0 14px rgba(255, 0, 153, 0.85), 0 3px 6px rgba(0,0,0,0.6);
+    .stick-base.firing .stick-knob {
+      border-color: var(--vhs-red);
+      background: radial-gradient(circle at 35% 30%, #6b2620 0%, #3a1613 60%, #1c0b0a 100%);
     }
 
-    /* Ergonomic circular DASH button clearly above right FIRE stick */
+    .stick-label {
+      position: absolute;
+      bottom: 6px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; font-weight: 900; letter-spacing: 1px;
+      color: var(--paper-cream);
+      background: rgba(14, 14, 18, 0.88);
+      padding: 1px 4px;
+      border: 1px solid #3c3c48;
+      pointer-events: none;
+    }
+
+    /* Physical Red Camcorder REC / DASH Push-Button */
     #btn-dash-mobile {
       position: absolute;
-      right: calc(24px + env(safe-area-inset-right));
-      bottom: calc(228px + env(safe-area-inset-bottom));
-      width: 60px; height: 60px; border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #ff6ec7, #ff0088 65%, #a8005b);
-      color: #fff; border: 2.5px solid #ffe135;
-      font-family: 'Arial Black', 'PingFang SC', sans-serif;
-      font-size: 11px; font-weight: 900; line-height: 1.1;
-      pointer-events: auto; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 18px rgba(255, 0, 153, 0.55), 0 4px 0 #140e1c;
-      transition: transform 0.08s, opacity 0.12s;
+      right: 20px;
+      bottom: 118px;
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      pointer-events: auto;
+      cursor: pointer;
+      background: linear-gradient(180deg, #e03f30 0%, #b32519 60%, #8a1910 100%);
+      border-top: 2px solid #ff8c80;
+      border-left: 2px solid #d44235;
+      border-right: 2px solid #4d0d08;
+      border-bottom: 3px solid #3a0805;
+      box-shadow: 0 3px 0 #09090c;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      letter-spacing: 0.4px;
     }
-    #btn-dash-mobile span { font-size: 9px; color: #ffe135; font-family: monospace; letter-spacing: 0.8px; }
-    #btn-dash-mobile:active, #btn-dash-mobile.pressed { transform: scale(0.92); }
-    #btn-dash-mobile.cooldown { opacity: 0.48; filter: grayscale(0.5); }
+    #btn-dash-mobile span {
+      font-size: 8.5px;
+      color: var(--paper-cream);
+      letter-spacing: 0.8px;
+    }
+    #btn-dash-mobile.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #09090c;
+    }
+    #btn-dash-mobile.cooldown {
+      opacity: 0.45;
+      filter: grayscale(0.65);
+    }
 
-    /* ===== TITLE SCREEN (PORTRAIT-FIRST 90s VHS COVER) ===== */
+    /* ================================================================
+       TITLE SCREEN: PHYSICAL VHS CASSETTE SHELL & RENTAL TAPE SHELF
+       ================================================================ */
     #title-screen {
-      position: absolute; inset: 0; z-index: 30;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 28%, rgba(46, 18, 86, 0.86), rgba(10, 7, 22, 0.96));
-      padding: 16px 14px; overflow-y: auto;
+      position: absolute; inset: 0; z-index: 25;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 12px 12px 10px;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, rgba(12, 12, 16, 0.82) 0%, rgba(16, 16, 22, 0.78) 55%, rgba(10, 10, 14, 0.92) 100%);
+      overflow-y: auto;
     }
-    .vhs-badge {
-      background: #ffe135; color: #140e1c; padding: 3px 10px; border-radius: 4px;
-      font-family: monospace; font-size: 11px; font-weight: 900; letter-spacing: 1px;
-      border: 2px solid #140e1c; margin-bottom: 8px; text-align: center;
+
+    /* HERO PHYSICAL VHS CASSETTE SHELL */
+    .vhs-cassette {
+      width: 100%;
+      max-width: 364px;
+      background: linear-gradient(180deg, #26262f 0%, #1a1a21 40%, #141419 100%);
+      border-top: 2px solid #454554;
+      border-left: 2px solid #30303b;
+      border-right: 2px solid #0b0b0f;
+      border-bottom: 4px solid #070709;
+      border-radius: 5px;
+      padding: 7px 9px 9px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .vhs-top-ribs {
+      height: 5px;
+      margin-bottom: 6px;
+      background: repeating-linear-gradient(90deg, #32323d 0 6px, #121217 6px 10px);
+      border-bottom: 1px solid #09090c;
+    }
+
+    /* Dual Rotating Tape Reels Window */
+    .vhs-reel-window {
+      width: 100%;
+      height: 52px;
+      background: #0c0c10;
+      border-top: 2px solid #050507;
+      border-bottom: 1px solid #333340;
+      border-left: 2px solid #08080b;
+      border-right: 2px solid #2b2b36;
+      border-radius: 3px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .vhs-reel-svg {
+      width: 40px; height: 40px;
+      animation: reelSpin 7s linear infinite;
+      animation-play-state: running;
+    }
+    .vhs-cassette.reels-paused .vhs-reel-svg {
+      animation-play-state: paused;
+    }
+    @keyframes reelSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .vhs-window-bridge {
+      flex: 1;
+      margin: 0 10px;
+      height: 30px;
+      background: #17171d;
+      border: 1px solid #2f2f3b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .vhs-window-badge {
+      font-size: 9px; font-weight: 900; color: var(--osd-green); letter-spacing: 1px;
+    }
+    .vhs-window-sub {
+      font-size: 8px; color: #9c9cab; letter-spacing: 0.8px;
+    }
+
+    /* Warm Cream Paper Adhesive Sticker Label */
+    .vhs-paper-label {
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      border: 1px solid #bba983;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .vhs-label-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 3px 7px;
+      background: var(--paper-aged);
+      border-bottom: 1.5px solid #2b261f;
+      font-size: 8.5px; font-weight: 900; letter-spacing: 0.5px;
+    }
+    .rewind-stamp {
+      color: var(--vhs-red);
+      border: 1.5px solid var(--vhs-red);
+      padding: 0 4px;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      transform: rotate(-1.5deg);
+    }
+    .vhs-label-body {
+      padding: 6px 8px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
     .logo-title {
-      font-size: clamp(28px, 8.2vw, 46px); text-align: center; line-height: 1.02;
-      color: #39ff14;
-      text-shadow: 3px 3px 0 #ff0099, 6px 6px 0 #140e1c;
-      letter-spacing: 1.5px; margin-bottom: 6px;
+      font-family: var(--display);
+      font-size: 31px;
+      line-height: 0.94;
+      letter-spacing: 1px;
+      color: #141210;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 var(--vhs-ochre);
+      margin-bottom: 3px;
     }
     .logo-sub {
-      font-size: 12px; color: #00f5d4; text-align: center;
-      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 700;
-      margin-bottom: 14px; text-shadow: 1px 1px 0 #000; line-height: 1.4;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #362e24;
+      line-height: 1.25;
+    }
+    .vhs-tri-stripe {
+      height: 7px;
+      display: flex;
+      width: 100%;
+    }
+    .vhs-tri-stripe span { flex: 1; display: block; }
+
+    /* VCR TRANSPORT CTA ROW */
+    .vcr-transport-row {
+      width: 100%;
+      max-width: 364px;
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      margin: 6px 0 5px;
     }
     .play-cta {
-      background: linear-gradient(180deg, #ff2a85, #d90429);
-      color: #fff; border: 3px solid #140e1c;
-      box-shadow: 0 0 0 2px #ffe135, 5px 5px 0 #140e1c;
-      font-size: 18px; padding: 10px 28px; border-radius: 12px;
-      cursor: pointer; letter-spacing: 1px; margin-bottom: 14px;
-      font-family: 'Arial Black', 'PingFang SC', sans-serif; font-weight: 900;
-      transition: transform 0.1s;
+      flex: 1.35;
+      background: linear-gradient(180deg, #2d2d37 0%, #1d1d24 100%);
+      color: var(--osd-white);
+      border-top: 2px solid #525264;
+      border-left: 2px solid #3c3c4a;
+      border-right: 2px solid #0b0b0f;
+      border-bottom: 3.5px solid #060609;
+      padding: 9px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
-    .play-cta:hover { transform: scale(1.04); }
-    .play-cta:active { transform: translateY(2px); }
+    .play-cta:active {
+      transform: translateY(2px);
+      border-bottom-width: 1.5px;
+    }
+    .play-led {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--osd-green);
+      border: 1px solid #164d15;
+    }
+
+    .bgm-deck-btn {
+      flex: 1;
+      background: linear-gradient(180deg, #26231e 0%, #191714 100%);
+      color: var(--paper-cream);
+      border-top: 2px solid #574e3d;
+      border-left: 1.5px solid #3d372b;
+      border-right: 1.5px solid #0b0a08;
+      border-bottom: 3.5px solid #060504;
+      padding: 5px 7px;
+      font-family: var(--mono);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      overflow: hidden;
+    }
+    .bgm-deck-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1.5px;
+    }
+    .bgm-deck-top {
+      font-size: 9px; font-weight: 900; color: var(--osd-amber); letter-spacing: 0.5px;
+    }
+    .bgm-deck-name {
+      font-size: 9.5px; font-weight: 700; color: var(--osd-green);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+    }
+
+    /* 5 PHYSICAL VHS RENTAL TAPE SPINES */
+    .shelf-header {
+      width: 100%; max-width: 364px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; font-weight: 900; color: var(--paper-aged);
+      letter-spacing: 0.8px;
+      padding: 0 2px 3px;
+      border-bottom: 1px solid #383846;
+      margin-bottom: 4px;
+    }
 
     .tape-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 7px; width: 100%; max-width: 390px; margin-bottom: 12px;
-    }
-    body.widescreen-mode .tape-grid {
-      grid-template-columns: repeat(5, 1fr); max-width: 920px;
+      width: 100%;
+      max-width: 364px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
     .tape-card {
-      background: rgba(18, 14, 38, 0.92); border: 2px solid #00f5d4;
-      border-radius: 8px; padding: 7px 8px; cursor: pointer; text-align: left;
-      box-shadow: 3px 3px 0 #140e1c; transition: transform 0.1s, border-color 0.1s;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      background: linear-gradient(180deg, #25252e 0%, #191920 100%);
+      border-top: 1.5px solid #414150;
+      border-left: 1.5px solid #30303b;
+      border-right: 1.5px solid #0b0b0f;
+      border-bottom: 2.5px solid #070709;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--mono);
+      overflow: hidden;
     }
-    .tape-card:last-child { grid-column: span 2; }
-    body.widescreen-mode .tape-card:last-child { grid-column: span 1; }
-    .tape-card:hover { transform: translateY(-2px); border-color: #ffe135; }
-    .tape-num { font-family: monospace; font-size: 10px; color: #ffe135; }
-    .tape-title { font-size: 13px; color: #fff; margin: 2px 0; font-family: 'PingFang SC', sans-serif; font-weight: 900; }
-    .tape-desc { font-size: 10px; color: #94a3b8; font-family: 'PingFang SC', sans-serif; line-height: 1.25; }
+    .tape-card:active {
+      transform: translateY(1px);
+      border-bottom-width: 1.5px;
+    }
+    .tape-spine-stripe {
+      width: 10px;
+      flex-shrink: 0;
+      background: var(--vhs-red);
+    }
+    .tape-catalog {
+      width: 58px;
+      flex-shrink: 0;
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 3px;
+      border-right: 2px solid #121216;
+    }
+    .tape-num {
+      font-size: 10px; font-weight: 900; letter-spacing: 0.3px;
+    }
+    .tape-rating {
+      font-size: 7.5px; font-weight: 900;
+      border: 1px solid var(--ink-dark);
+      padding: 0 3px; margin-top: 2px;
+    }
+    .tape-body {
+      flex: 1;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .tape-title {
+      font-size: 12px; font-weight: 900; color: var(--osd-white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tape-desc {
+      font-size: 9px; color: #b5b5c4;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .tape-runtime {
+      flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+      padding: 4px 8px 4px 4px;
+      font-size: 8.5px; font-weight: 900; color: var(--osd-amber);
+    }
+    .tape-play-arrow {
+      font-size: 10px; color: var(--osd-green); margin-top: 1px;
+    }
 
     .controls-hint {
-      max-width: 390px; width: 100%; text-align: center; font-size: 11px; line-height: 1.5;
-      color: #cbd5e1; font-family: 'PingFang SC', monospace;
-      background: rgba(10, 8, 22, 0.72); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px; padding: 7px 10px;
+      width: 100%; max-width: 364px;
+      margin-top: 6px;
+      padding: 5px 7px;
+      background: #131318;
+      border: 1px solid #2f2f3b;
+      font-size: 9px;
+      line-height: 1.35;
+      color: #bdbdca;
+      text-align: center;
     }
-    .controls-hint b { color: #ffe135; }
+    .controls-hint b { color: var(--paper-cream); }
 
-    /* ===== MODAL OVERLAY ===== */
+    /* ================================================================
+       VCR BLUE-SCREEN MODAL OVERLAYS (PAUSE / STAGE CLEAR / GAME OVER)
+       ================================================================ */
     .overlay-modal {
       position: absolute; inset: 0; z-index: 35;
       display: none; align-items: center; justify-content: center;
-      background: rgba(10, 6, 20, 0.78); padding: 16px;
+      padding: 16px;
+      background: rgba(9, 23, 68, 0.9);
     }
     .overlay-modal.open { display: flex; }
-    .btn-primary, .btn-secondary {
-      background: #ff0099; color: #fff; border: 2px solid #140e1c;
-      box-shadow: 3px 3px 0 #140e1c; border-radius: 8px;
-      padding: 9px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
-    }
-    .btn-secondary { background: #334155; }
+
     .modal-box {
-      background: #17102c; border: 3px solid #140e1c;
-      box-shadow: 0 0 0 2.5px #00f5d4, 6px 6px 0 #140e1c;
-      border-radius: 14px; padding: 20px 18px; width: min(360px, 92%); text-align: center;
+      width: 100%; max-width: 336px;
+      background: var(--vcr-blue);
+      border: 3px double var(--osd-white);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78);
+      padding: 14px 14px 12px;
+      text-align: left;
+      font-family: var(--mono);
     }
-    .modal-title { font-size: 24px; color: #39ff14; text-shadow: 2px 2px 0 #ff0099; margin-bottom: 8px; }
-    .modal-body { font-size: 13px; color: #e2e8f0; line-height: 1.6; margin-bottom: 16px; font-family: 'PingFang SC', sans-serif; }
-    .modal-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .modal-btn {
-      background: #ff0099; color: #fff; border: 2px solid #140e1c;
-      box-shadow: 3px 3px 0 #140e1c; border-radius: 8px;
-      padding: 9px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
+    .vcr-modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 9.5px; font-weight: 900; color: var(--osd-amber);
+      border-bottom: 1px solid rgba(244, 246, 240, 0.4);
+      padding-bottom: 5px; margin-bottom: 9px;
+      letter-spacing: 0.8px;
     }
-    .modal-btn.sec { background: #334155; }
+    .modal-title {
+      font-size: 18px; font-weight: 900;
+      color: var(--osd-white);
+      text-shadow: 2px 2px 0 #050b24;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .modal-body {
+      font-size: 11.5px; line-height: 1.5;
+      color: #e6ecf8;
+      margin-bottom: 12px;
+    }
+    .modal-body b { color: var(--osd-amber); }
+    .modal-btns {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      padding: 9px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .btn-primary {
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      border-top: 2px solid #fffdf5;
+      border-left: 2px solid #e6d9b8;
+      border-right: 2px solid #6b5e43;
+      border-bottom: 3px solid #4a402d;
+    }
+    .btn-secondary {
+      background: #143287;
+      color: var(--osd-white);
+      border-top: 1.5px solid #4a72d9;
+      border-left: 1.5px solid #3053b0;
+      border-right: 1.5px solid #081540;
+      border-bottom: 2.5px solid #061030;
+    }
+    .btn-primary:active, .btn-secondary:active {
+      transform: translateY(1px);
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-BFwNrNbL.js"></script>
+  <script type="module" crossorigin src="./assets/index-ZOjPexGC.js"></script>
 </head>
 <body>
   <div id="arcade-shell">
-    <div id="arcade-stage">
-      <canvas id="game-canvas"></canvas>
+    <div id="vcr-combo-frame">
+      <div id="arcade-stage">
+        <canvas id="game-canvas"></canvas>
 
-      <!-- IN-GAME HUD -->
-      <div id="hud">
-        <div id="hud-tl" class="hud-panel">
-          <div class="hp-row">
-            <div id="hp-hearts" class="hp-hearts">❤️❤️❤️❤️❤️</div>
-            <div id="score-val" class="score-pill">000000</div>
-          </div>
-          <div class="weapon-readout">
-            <span id="active-weapon-icon">🔫</span>
-            <span id="active-weapon-name" class="weapon-badge">水枪</span>
-            <span id="active-weapon-ammo" class="ammo-num">∞</span>
-          </div>
-          <div class="keys-row">
-            <span id="key-gold" class="key-chip">🔑金</span>
-            <span id="key-cyan" class="key-chip">🔑青</span>
-            <span id="enemy-count" style="margin-left:auto;color:#ff6ec7;font-weight:900;">👾0</span>
-          </div>
-        </div>
+        <!-- SUBTLE STATIC CRT SCANLINE & VHS TRACKING GLITCH -->
+        <div id="vhs-crt-overlay"></div>
+        <div id="vhs-tracking-glitch"></div>
 
-        <div id="boss-bar-wrap">
-          <div id="boss-label">🛸 MARTIAN OVERLORD · 火星母舰霸主</div>
-          <div id="boss-bar-bg"><div id="boss-bar-fill"></div></div>
-        </div>
-
-        <div id="hud-tr">
-          <div class="hud-panel radar-wrap">
-            <div class="stage-meta">
-              <span id="tape-tag" class="tape-tag">TAPE 01</span>
-              <span id="stage-name" class="stage-name">鬼影郊区</span>
-              <span id="saved-counter" class="saved-counter">救出 0/10</span>
-              <span id="portal-status" class="portal-status">传送门未开启</span>
+        <!-- IN-GAME HUD: 1994 VCR CRT OSD -->
+        <div id="hud">
+          <div id="hud-tl">
+            <div class="vcr-osd-line osd-text">
+              <span class="osd-play-ind">PLAY ▶</span>
+              <span id="vcr-counter" class="osd-counter">SP 00:00:00</span>
+              <span id="vcr-channel" class="osd-ch">CH-01</span>
             </div>
-            <canvas id="radar-canvas" width="96" height="96"></canvas>
+            <div class="hp-row">
+              <span class="hp-tag osd-text">HP</span>
+              <div id="hp-hearts" class="hp-hearts">
+                <span class="hp-seg"></span><span class="hp-seg"></span><span class="hp-seg"></span><span class="hp-seg"></span><span class="hp-seg"></span>
+              </div>
+              <div id="score-val" class="score-pill osd-text">000000</div>
+            </div>
+            <div class="weapon-readout osd-text">
+              <span id="active-weapon-icon">🔫</span>
+              <span id="active-weapon-name" class="weapon-badge">水枪</span>
+              <span id="active-weapon-ammo" class="ammo-num">∞</span>
+            </div>
+            <div class="keys-row osd-text">
+              <span id="key-gold" class="key-chip">KEY-G</span>
+              <span id="key-cyan" class="key-chip">KEY-C</span>
+              <span id="enemy-count">HOSTILES 00</span>
+            </div>
           </div>
-          <div class="hud-btns">
-            <button id="btn-layout" class="icon-btn" title="切换竖屏/宽屏">📱竖屏</button>
-            <button id="btn-mute" class="icon-btn" title="静音 (M)">🔊</button>
-            <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+
+          <div id="boss-bar-wrap">
+            <div id="boss-label"><span>● REC · MARTIAN OVERLORD</span><span>BOSS</span></div>
+            <div id="boss-bar-bg"><div id="boss-bar-fill"></div></div>
+          </div>
+
+          <div id="hud-tr">
+            <div class="radar-wrap">
+              <div class="stage-meta osd-text">
+                <span id="tape-tag" class="tape-tag">VHS-01</span>
+                <span id="stage-name" class="stage-name">鬼影郊区</span>
+                <span id="saved-counter" class="saved-counter">救出 0/10</span>
+                <span id="portal-status" class="portal-status">PORTAL LOCKED</span>
+              </div>
+              <div class="viewfinder-box">
+                <canvas id="radar-canvas" width="96" height="96"></canvas>
+              </div>
+            </div>
+            <div class="hud-btns">
+              <button id="btn-layout" class="icon-btn" title="切换竖屏/宽屏">TV 9:16</button>
+              <button id="btn-next-bgm" class="icon-btn tape-btn" title="切换下一盘BGM录像带 (N)">⏭ TAPE</button>
+              <button id="btn-mute" class="icon-btn" title="静音 (M)">🔊</button>
+              <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+            </div>
+          </div>
+
+          <div id="toast-banner"></div>
+          <div id="weapon-strip"></div>
+        </div>
+
+        <!-- DUAL-STICK CONTROLS: VCR JOG-SHUTTLE DIALS -->
+        <div id="dual-stick-controls">
+          <div id="stick-move" class="stick-base">
+            <div id="knob-move" class="stick-knob"></div>
+            <span class="stick-label">MOVE</span>
+          </div>
+          <div id="stick-aim" class="stick-base">
+            <div id="knob-aim" class="stick-knob"></div>
+            <span class="stick-label">FIRE</span>
+          </div>
+          <button id="btn-dash-mobile" title="闪避 (Space)">● 闪避<span>DASH</span></button>
+        </div>
+
+        <!-- TITLE SCREEN: PHYSICAL VHS CASSETTE SHELL & RENTAL TAPE SHELF -->
+        <div id="title-screen">
+          <div id="hero-cassette" class="vhs-cassette">
+            <div class="vhs-top-ribs"></div>
+            <div class="vhs-reel-window">
+              <!-- Left VHS Tape Reel SVG -->
+              <svg class="vhs-reel-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#18181f" stroke="#3c3c48" stroke-width="2"/>
+                <circle cx="24" cy="24" r="14" fill="#0d0d11" stroke="#2c2c36" stroke-width="1.5"/>
+                <circle cx="24" cy="24" r="8" fill="#efe5cc"/>
+                <rect x="22" y="13" width="4" height="5" fill="#efe5cc"/>
+                <rect x="22" y="30" width="4" height="5" fill="#efe5cc"/>
+                <rect x="13" y="22" width="5" height="4" fill="#efe5cc"/>
+                <rect x="30" y="22" width="5" height="4" fill="#efe5cc"/>
+                <circle cx="24" cy="24" r="3.5" fill="#141418"/>
+              </svg>
+              <div class="vhs-window-bridge">
+                <span class="vhs-window-badge">HI-FI STEREO</span>
+                <span class="vhs-window-sub">NTSC · SP 120</span>
+              </div>
+              <!-- Right VHS Tape Reel SVG -->
+              <svg class="vhs-reel-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#18181f" stroke="#3c3c48" stroke-width="2"/>
+                <circle cx="24" cy="24" r="16" fill="#0d0d11" stroke="#2c2c36" stroke-width="1.5"/>
+                <circle cx="24" cy="24" r="8" fill="#efe5cc"/>
+                <rect x="22" y="13" width="4" height="5" fill="#efe5cc"/>
+                <rect x="22" y="30" width="4" height="5" fill="#efe5cc"/>
+                <rect x="13" y="22" width="5" height="4" fill="#efe5cc"/>
+                <rect x="30" y="22" width="5" height="4" fill="#efe5cc"/>
+                <circle cx="24" cy="24" r="3.5" fill="#141418"/>
+              </svg>
+            </div>
+
+            <div class="vhs-paper-label">
+              <div class="vhs-label-head">
+                <span>CAT# ZAMN-1994 · HI-FI VHS</span>
+                <span class="rewind-stamp">BE KIND, REWIND</span>
+              </div>
+              <div class="vhs-label-body">
+                <h1 class="logo-title">ZOMBIES ATE MY BLOCK!</h1>
+                <div class="logo-sub">僵尸吃掉了我的邻居 · 5盘B级片录像带 · 9轨实录摇滚原声</div>
+              </div>
+              <div class="vhs-tri-stripe">
+                <span style="background: var(--vhs-red);"></span>
+                <span style="background: var(--vhs-ochre);"></span>
+                <span style="background: var(--vhs-teal);"></span>
+                <span style="background: var(--vhs-blue);"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- VCR TRANSPORT PUSH-BUTTONS -->
+          <div class="vcr-transport-row">
+            <button id="btn-start-campaign" class="play-cta">
+              <span class="play-led"></span>
+              <span>▶ PLAY TAPE</span>
+            </button>
+            <button id="btn-title-bgm" class="bgm-deck-btn" title="切换BGM原声录像带">
+              <span class="bgm-deck-top">⏭ BGM TAPE ♫ (9轨)</span>
+              <span id="title-bgm-name" class="bgm-deck-name">TAPE 00 · FRISBEAT</span>
+            </button>
+          </div>
+
+          <!-- 5 PHYSICAL VHS RENTAL TAPE SPINES -->
+          <div class="shelf-header">
+            <span>RENTAL SHELF · 选择B级片录像带</span>
+            <span>5 TAPES</span>
+          </div>
+          <div id="tape-grid" class="tape-grid"></div>
+
+          <div class="controls-hint">
+            <b>双摇杆:</b> 左轮盘 <b>MOVE</b> 移动 · 右轮盘 <b>FIRE</b> 瞄准开火 · 红键 <b>● DASH</b> 闪避<br/>
+            <b>PC键鼠:</b> WASD · 鼠标射击 · 空格闪避 · 1~0切武器 · <b>N</b>切BGM
           </div>
         </div>
 
-        <div id="toast-banner"></div>
-        <div id="weapon-strip"></div>
-      </div>
-
-      <!-- DUAL-STICK CONTROLS (Portrait Default: Mobile + Desktop 9:16 Frame) -->
-      <div id="dual-stick-controls">
-        <div id="stick-move" class="stick-base">
-          <div id="knob-move" class="stick-knob"></div>
-          <span class="stick-label">MOVE</span>
-        </div>
-        <div id="stick-aim" class="stick-base">
-          <div id="knob-aim" class="stick-knob"></div>
-          <span class="stick-label">FIRE</span>
-        </div>
-        <button id="btn-dash-mobile" title="闪避 (Space)">闪避<span>DASH</span></button>
-      </div>
-
-      <!-- TITLE SCREEN -->
-      <div id="title-screen">
-        <div class="vhs-badge">📼 1993 HI-FI · 竖屏双摇杆 HD-2D</div>
-        <h1 class="logo-title">ZOMBIES ATE<br/>MY BLOCK!</h1>
-        <div class="logo-sub">僵尸吃掉了我的邻居 · 5大B级片关卡 · 30种怪物 · 10位邻居 · 10把日常武器</div>
-        <button id="btn-start-campaign" class="play-cta">▶ 开始救邻居！PLAY</button>
-        <div id="tape-grid" class="tape-grid"></div>
-        <div class="controls-hint">
-          <b>双摇杆:</b> 左半屏滑动 <b>MOVE</b> 移动 · 右半屏滑动 <b>FIRE</b> 瞄准自动开火 · 点 <b>闪避</b> 冲刺<br/>
-          <b>PC兼容:</b> WASD移动 · 鼠标瞄准射击/拖摇杆 · 空格闪避 · 1~0/滚轮切武器
+        <!-- VCR BLUE-SCREEN MODAL OVERLAY -->
+        <div id="overlay-modal" class="overlay-modal">
+          <div class="modal-box">
+            <div class="vcr-modal-header">
+              <span>VCR-94 · HI-FI STEREO</span>
+              <span id="modal-osd-mode">OSD MENU</span>
+            </div>
+            <div id="modal-title" class="modal-title">❚❚ PAUSE</div>
+            <div id="modal-body" class="modal-body"></div>
+            <div id="modal-btns" class="modal-btns"></div>
+          </div>
         </div>
       </div>
 
-      <!-- MODAL OVERLAY -->
-      <div id="overlay-modal" class="overlay-modal">
-        <div class="modal-box">
-          <div id="modal-title" class="modal-title">STAGE CLEAR!</div>
-          <div id="modal-body" class="modal-body"></div>
-          <div id="modal-btns" class="modal-btns"></div>
+      <!-- DESKTOP 9:16 COMBO UNIT BOTTOM VCR DECK STRIP -->
+      <div id="vcr-deck-strip">
+        <div class="vcr-brand">
+          <span class="vcr-pwr-led"></span>
+          <span>VCR-94 HI-FI</span>
         </div>
+        <div class="vcr-slot">
+          <span class="vcr-slot-label">VHS</span>
+          <div class="vcr-slot-stripes">
+            <span style="background: var(--vhs-red);"></span>
+            <span style="background: var(--vhs-ochre);"></span>
+            <span style="background: var(--vhs-teal);"></span>
+            <span style="background: var(--vhs-blue);"></span>
+          </div>
+        </div>
+        <button id="btn-layout-deck" class="vcr-deck-btn" title="切换9:16 CRT / 宽屏">TV 9:16 / WIDE</button>
       </div>
     </div>
   </div>
