@@ -1,0 +1,74 @@
+{
+  "hero": {
+    "file": "hero.png",
+    "cellW": 64,
+    "cellH": 64,
+    "frames": 4,
+    "rows": 1
+  },
+  "boss": {
+    "file": "boss.png",
+    "cellW": 96,
+    "cellH": 96,
+    "frames": 4,
+    "rows": 1
+  },
+  "enemies": {
+    "file": "enemies.png",
+    "cellW": 64,
+    "cellH": 64,
+    "frames": 4,
+    "keys": {
+      "lawn_zombie": 0,
+      "punk_zombie": 1,
+      "mud_crawler": 2,
+      "killer_doll": 3,
+      "chainsaw_maniac": 4,
+      "killer_clown": 5,
+      "pumpkin_head": 6,
+      "giant_ant": 7,
+      "gill_man": 8,
+      "swamp_blob": 9,
+      "venus_flytrap": 10,
+      "skeleton_pirate": 11,
+      "toxic_frog": 12,
+      "swamp_ghoul": 13,
+      "dracula_vamp": 14,
+      "vamp_bat": 15,
+      "frankenstein": 16,
+      "werewolf": 17,
+      "haunted_armor": 18,
+      "mad_scientist": 19,
+      "bedsheet_ghost": 20,
+      "mummy": 21,
+      "anubis_guard": 22,
+      "giant_scorpion": 23,
+      "scarab_beetle": 24,
+      "pharaoh_mage": 25,
+      "martian_grunt": 26,
+      "ufo_saucer": 27,
+      "brain_bot": 28,
+      "swamp_blob_mini": 29
+    },
+    "rows": 30
+  },
+  "neighbors": {
+    "file": "neighbors.png",
+    "cellW": 64,
+    "cellH": 64,
+    "frames": 4,
+    "keys": {
+      "bbq_dad": 0,
+      "cheerleader": 1,
+      "tricycle_baby": 2,
+      "granny": 3,
+      "nerd_kid": 4,
+      "dog_walker": 5,
+      "mailman": 6,
+      "lifeguard": 7,
+      "pizza_guy": 8,
+      "tourist": 9
+    },
+    "rows": 10
+  }
+}
