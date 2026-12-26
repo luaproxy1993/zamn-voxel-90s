@@ -2,357 +2,514 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23140e1c'/><text x='16' y='24' font-size='22' text-anchor='middle'>🧟</text></svg>" />
-  <title>ZOMBIES ATE MY BLOCK! · 90s HD-2D B-Movie Shooter</title>
+  <title>ZOMBIES ATE MY BLOCK! · 90s 竖屏双摇杆 HD-2D</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
-      background: #0d0a1a; color: #fff;
+      width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+      overscroll-behavior: none;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 0, 153, 0.22), transparent 46%),
+        radial-gradient(circle at 80% 82%, rgba(0, 245, 212, 0.16), transparent 48%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px),
+        #090613;
+      color: #fff;
       font-family: 'Impact', 'Arial Black', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       touch-action: none;
     }
-    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
-    /* ===== CORNER HUD ===== */
+    /* ===== PORTRAIT-FIRST ARCADE SHELL ===== */
+    #arcade-shell {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+    }
+
+    #arcade-stage {
+      position: relative;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #100b1e;
+    }
+
+    /* Desktop / Landscape defaults to crisp 9:16 Portrait Arcade Frame */
+    @media (min-width: 681px) and (min-aspect-ratio: 4/5) {
+      body:not(.widescreen-mode) #arcade-shell {
+        padding: 12px;
+      }
+      body:not(.widescreen-mode) #arcade-stage {
+        height: min(96dvh, 920px);
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 96vw;
+        border-radius: 20px;
+        border: 3px solid #2b1846;
+        box-shadow:
+          0 0 0 2px #ff0099,
+          0 0 38px rgba(255, 0, 153, 0.28),
+          0 0 84px rgba(0, 245, 212, 0.14),
+          0 18px 50px rgba(0, 0, 0, 0.78);
+      }
+    }
+
+    /* Subtle CRT scanline sheen on bezel (non-blocking) */
+    #arcade-stage::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.35;
+    }
+
+    #game-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block; cursor: crosshair;
+    }
+
+    /* ===== SLIM PORTRAIT-FIRST HUD ===== */
     #hud {
-      position: fixed; inset: 0; pointer-events: none; z-index: 10;
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 12;
       display: none;
     }
     .hud-panel {
-      background: rgba(16, 12, 32, 0.84);
-      border: 3px solid #140e1c;
-      box-shadow: 0 0 0 2px #ff0099, 4px 4px 0 #140e1c;
-      border-radius: 10px;
-      padding: 8px 12px;
+      background: rgba(14, 10, 28, 0.84);
+      border: 2px solid #140e1c;
+      box-shadow: 0 0 0 1.5px #ff0099, 3px 3px 0 #140e1c;
+      border-radius: 9px;
+      padding: 5px 8px;
       pointer-events: auto;
+      backdrop-filter: blur(4px);
     }
 
-    /* Top-Left: HP, Active Weapon, Keys, Score */
+    /* Top-Left: Compact HP + Score + Active Weapon + Keys */
     #hud-tl {
-      position: absolute; top: 12px; left: 12px;
-      display: flex; flex-direction: column; gap: 6px;
-      min-width: 220px; max-width: 310px;
+      position: absolute;
+      top: calc(8px + env(safe-area-inset-top));
+      left: calc(8px + env(safe-area-inset-left));
+      display: flex; flex-direction: column; gap: 4px;
+      width: min(206px, 53%);
     }
-    .hp-row { display: flex; align-items: center; gap: 8px; }
-    .hp-hearts { font-size: 17px; letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
+    .hp-row { display: flex; align-items: center; gap: 4px; }
+    .hp-hearts { font-size: 13px; letter-spacing: 0.5px; text-shadow: 1px 1px 0 #000; line-height: 1; }
     .score-pill {
-      margin-left: auto; font-family: monospace; font-size: 15px; font-weight: 900;
-      color: #ffe135; text-shadow: 2px 2px 0 #000;
+      margin-left: auto; font-family: monospace; font-size: 12px; font-weight: 900;
+      color: #ffe135; text-shadow: 1px 1px 0 #000;
     }
     .weapon-readout {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 14px; font-family: 'Arial Black', sans-serif;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; font-family: 'Arial Black', 'PingFang SC', sans-serif;
     }
+    #active-weapon-icon { font-size: 14px; line-height: 1; }
     .weapon-badge {
-      background: #ff0099; color: #fff; padding: 2px 7px; border-radius: 5px;
-      font-size: 13px; border: 2px solid #140e1c;
+      background: #ff0099; color: #140e1c; padding: 1px 5px; border-radius: 4px;
+      font-size: 11px; font-weight: 900; border: 1.5px solid #140e1c;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 118px;
     }
     .ammo-num {
-      margin-left: auto; font-family: monospace; font-size: 16px; font-weight: 900;
+      margin-left: auto; font-family: monospace; font-size: 13px; font-weight: 900;
       color: #00f5d4;
     }
     .keys-row {
-      display: flex; align-items: center; gap: 8px; font-size: 12px;
+      display: flex; align-items: center; gap: 5px; font-size: 10px;
       font-family: monospace; color: #cbd5e1;
     }
     .key-chip {
-      padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.08);
+      padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.2); font-weight: 700;
     }
     .key-chip.has-gold { background: #facc15; color: #140e1c; border-color: #fff; }
     .key-chip.has-cyan { background: #00f5d4; color: #140e1c; border-color: #fff; }
 
-    /* Top-Right: Radar Minimap & Rescue Counter */
+    /* Top-Right: Compact Radar (72x72) + Rescue Counter + Mini Controls */
     #hud-tr {
-      position: absolute; top: 12px; right: 12px;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+      position: absolute;
+      top: calc(8px + env(safe-area-inset-top));
+      right: calc(8px + env(safe-area-inset-right));
+      display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
     }
     .radar-wrap {
-      display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 0 0 2px #00f5d4, 4px 4px 0 #140e1c;
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 6px;
+      box-shadow: 0 0 0 1.5px #00f5d4, 3px 3px 0 #140e1c;
     }
     #radar-canvas {
-      width: 112px; height: 112px; border-radius: 6px;
-      background: #091318; border: 2px solid #00f5d4;
-      image-rendering: pixelated;
+      width: 72px; height: 72px; border-radius: 5px;
+      background: #091318; border: 1.5px solid #00f5d4;
+      image-rendering: pixelated; flex-shrink: 0;
     }
     .stage-meta {
-      display: flex; flex-direction: column; gap: 4px; text-align: right;
-      min-width: 132px;
+      display: flex; flex-direction: column; gap: 2px; text-align: right;
+      min-width: 70px;
     }
     .tape-tag {
-      font-family: monospace; font-size: 11px; color: #ffe135;
-      background: #3b1d5a; padding: 2px 6px; border-radius: 4px; align-self: flex-end;
+      font-family: monospace; font-size: 9px; color: #ffe135;
+      background: #3b1d5a; padding: 1px 4px; border-radius: 3px; align-self: flex-end;
     }
-    .stage-name { font-size: 13px; color: #fff; text-shadow: 2px 2px 0 #000; }
+    .stage-name { font-size: 11px; color: #fff; text-shadow: 1px 1px 0 #000; white-space: nowrap; }
     .saved-counter {
-      font-size: 18px; color: #39ff14; text-shadow: 2px 2px 0 #000;
-      font-family: monospace; font-weight: 900;
+      font-size: 13px; color: #39ff14; text-shadow: 1px 1px 0 #000;
+      font-family: monospace; font-weight: 900; white-space: nowrap;
     }
     .portal-status {
-      font-size: 11px; font-family: monospace; padding: 2px 6px; border-radius: 4px;
-      background: rgba(255,255,255,0.1); color: #cbd5e1;
+      font-size: 9px; font-family: monospace; padding: 1px 4px; border-radius: 3px;
+      background: rgba(255,255,255,0.1); color: #cbd5e1; white-space: nowrap;
     }
     .portal-status.open {
       background: #00f5d4; color: #140e1c; font-weight: 900;
       animation: pulse 0.7s infinite alternate;
     }
-    .hud-btns { display: flex; gap: 6px; pointer-events: auto; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+    .hud-btns { display: flex; gap: 5px; pointer-events: auto; }
     .icon-btn {
-      background: rgba(16, 12, 32, 0.88); color: #fff;
-      border: 2px solid #00f5d4; border-radius: 8px;
-      padding: 5px 9px; font-size: 14px; cursor: pointer;
+      background: rgba(14, 10, 28, 0.86); color: #fff;
+      border: 1.5px solid #00f5d4; border-radius: 7px;
+      min-width: 29px; height: 28px; padding: 0 6px;
+      cursor: pointer; font-size: 12px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      box-shadow: 2px 2px 0 #140e1c;
     }
-    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn:active { transform: translateY(1px); }
+    #btn-layout { font-family: 'PingFang SC', sans-serif; font-size: 10px; border-color: #ffe135; color: #ffe135; }
 
-    /* Center Toast / Boss Bar */
+    /* Auto-Fading Stage Toast Banner */
     #toast-banner {
-      position: absolute; top: 88px; left: 50%; transform: translateX(-50%);
-      background: #ff0099; color: #fff; border: 3px solid #140e1c;
-      box-shadow: 4px 4px 0 #140e1c; padding: 7px 18px; border-radius: 8px;
-      font-size: 18px; letter-spacing: 1px; text-shadow: 2px 2px 0 #000;
-      opacity: 0; transition: opacity 0.2s; pointer-events: none; white-space: nowrap;
+      position: absolute; top: calc(122px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(255, 0, 153, 0.94); color: #fff;
+      border: 2px solid #140e1c; box-shadow: 3px 3px 0 #140e1c;
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 900; letter-spacing: 0.5px;
+      text-align: center; max-width: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    #toast-banner.show { opacity: 1; }
+    #toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Boss HP Bar */
     #boss-bar-wrap {
-      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-      width: min(360px, 44vw); display: none;
-      background: rgba(16, 12, 32, 0.9); border: 3px solid #ff0099;
-      border-radius: 8px; padding: 6px 10px;
+      position: absolute; top: calc(122px + env(safe-area-inset-top)); left: 50%;
+      transform: translateX(-50%);
+      width: min(300px, 84%); display: none;
+      background: rgba(16, 12, 32, 0.92); border: 2px solid #ff0099;
+      border-radius: 8px; padding: 5px 8px;
     }
-    #boss-label { font-size: 12px; color: #ffe135; margin-bottom: 4px; text-align: center; }
-    #boss-bar-bg { width: 100%; height: 12px; background: #1e1b2e; border-radius: 4px; overflow: hidden; }
+    #boss-label { font-size: 11px; color: #ffe135; margin-bottom: 3px; text-align: center; }
+    #boss-bar-bg { width: 100%; height: 10px; background: #1e1b2e; border-radius: 4px; overflow: hidden; }
     #boss-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ff006e, #ffe135); }
 
-    /* Bottom 10-Weapon Strip */
+    /* ===== COMPACT 2x5 ALL-10-WEAPON BAR (ZERO CLIPPING!) ===== */
     #weapon-strip {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 5px; pointer-events: auto;
-      background: rgba(16, 12, 32, 0.88);
-      border: 3px solid #140e1c; box-shadow: 0 0 0 2px #ffe135, 4px 4px 0 #140e1c;
-      border-radius: 10px; padding: 5px 7px;
-      max-width: 96vw; overflow-x: auto;
+      position: absolute;
+      bottom: calc(6px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%);
+      width: calc(100% - 14px); max-width: 440px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      pointer-events: auto;
+      background: rgba(14, 10, 28, 0.9);
+      border: 2px solid #140e1c; box-shadow: 0 0 0 1.5px #ffe135, 3px 3px 0 #140e1c;
+      border-radius: 10px; padding: 4px 5px;
+      z-index: 20;
     }
     .w-slot {
-      position: relative; width: 54px; min-width: 50px; height: 48px;
-      background: rgba(255,255,255,0.06); border: 2px solid #334155;
-      border-radius: 7px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; cursor: pointer;
-      transition: transform 0.1s, border-color 0.1s;
+      position: relative; height: 30px;
+      background: rgba(255,255,255,0.07); border: 1.5px solid #334155;
+      border-radius: 6px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: transform 0.08s, border-color 0.08s, background 0.08s;
     }
     .w-slot.active {
-      background: rgba(255, 0, 153, 0.34); border-color: #ffe135;
-      transform: translateY(-4px); box-shadow: 0 4px 10px rgba(255,225,53,0.4);
+      background: rgba(255, 0, 153, 0.42); border-color: #ffe135;
+      box-shadow: 0 0 8px rgba(255, 225, 53, 0.55);
+      transform: translateY(-1px);
     }
-    .w-slot.empty { opacity: 0.38; }
-    .w-key { position: absolute; top: 2px; left: 4px; font-family: monospace; font-size: 10px; color: #ffe135; }
-    .w-ico { font-size: 19px; line-height: 1; }
-    .w-amt { font-family: monospace; font-size: 10px; color: #00f5d4; font-weight: 900; margin-top: 2px; }
+    .w-slot.empty { opacity: 0.36; }
+    .w-key { font-family: monospace; font-size: 9px; color: #ffe135; font-weight: 900; opacity: 0.9; }
+    .w-ico { font-size: 15px; line-height: 1; }
+    .w-amt { font-family: monospace; font-size: 10px; color: #00f5d4; font-weight: 900; }
 
-    /* Mobile Dual-Stick Controls */
-    #mobile-controls {
-      position: fixed; inset: 0; pointer-events: none; z-index: 15; display: none;
+    /* Widescreen override: single-row 10-slot dock */
+    body.widescreen-mode #weapon-strip {
+      width: auto; max-width: 96%;
+      grid-template-columns: repeat(10, minmax(54px, 60px));
+      gap: 5px; padding: 5px 7px;
     }
-    .stick-zone {
-      position: absolute; bottom: 78px; width: 128px; height: 128px;
-      border-radius: 50%; border: 3px solid rgba(0, 245, 212, 0.48);
-      background: rgba(16, 12, 32, 0.36); pointer-events: auto;
+    body.widescreen-mode .w-slot {
+      height: 44px; flex-direction: column; justify-content: center; padding: 2px;
+    }
+    body.widescreen-mode .w-key { position: absolute; top: 2px; left: 4px; }
+    body.widescreen-mode #radar-canvas { width: 96px; height: 96px; }
+    body.widescreen-mode #hud-tl { width: 250px; }
+
+    /* ===== PORTRAIT DUAL-STICK CONTROLS ===== */
+    #dual-stick-controls {
+      position: absolute; inset: 0;
+      pointer-events: none; z-index: 16;
+      display: none;
+    }
+    .stick-base {
+      position: absolute;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      width: 116px; height: 116px;
+      border-radius: 50%;
+      pointer-events: auto;
       display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+      touch-action: none;
     }
-    #stick-move { left: 18px; }
-    #stick-aim { right: 18px; border-color: rgba(255, 0, 153, 0.56); }
+    /* Directional subtle crosshairs inside stick ring */
+    .stick-base::before {
+      content: ''; position: absolute; inset: 14px; border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.18); pointer-events: none;
+    }
+    .stick-label {
+      position: absolute; bottom: 8px;
+      font-family: monospace; font-size: 10px; font-weight: 900; letter-spacing: 1.5px;
+      pointer-events: none; opacity: 0.85; text-shadow: 0 1px 3px #000;
+    }
+    #stick-move {
+      left: calc(16px + env(safe-area-inset-left));
+      border: 2.5px solid rgba(0, 245, 212, 0.62);
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.14), rgba(10, 14, 28, 0.42));
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.22), inset 0 0 14px rgba(0, 245, 212, 0.12);
+    }
+    #stick-move .stick-label { color: #00f5d4; }
+    #stick-move.active {
+      border-color: #00f5d4;
+      box-shadow: 0 0 26px rgba(0, 245, 212, 0.55), inset 0 0 18px rgba(0, 245, 212, 0.25);
+    }
+
+    #stick-aim {
+      right: calc(16px + env(safe-area-inset-right));
+      border: 2.5px solid rgba(255, 0, 153, 0.68);
+      background: radial-gradient(circle, rgba(255, 0, 153, 0.16), rgba(20, 10, 28, 0.44));
+      box-shadow: 0 0 18px rgba(255, 0, 153, 0.24), inset 0 0 14px rgba(255, 0, 153, 0.14);
+    }
+    #stick-aim .stick-label { color: #ff55bb; }
+    #stick-aim.active, #stick-aim.firing {
+      border-color: #ff2a9d;
+      box-shadow: 0 0 28px rgba(255, 0, 153, 0.65), inset 0 0 18px rgba(255, 0, 153, 0.28);
+    }
+
     .stick-knob {
       width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(255, 225, 53, 0.78); border: 3px solid #140e1c;
       pointer-events: none;
+      border: 2.5px solid #140e1c;
+      will-change: transform;
     }
-    #btn-dash-mobile {
-      position: absolute; right: 26px; bottom: 218px; width: 64px; height: 44px;
-      background: #ff0099; color: #fff; border: 3px solid #140e1c; border-radius: 10px;
-      font-size: 13px; font-weight: 900; pointer-events: auto;
-      box-shadow: 3px 3px 0 #140e1c;
+    #knob-move {
+      background: radial-gradient(circle at 35% 32%, #d4fff9, #00f5d4 58%, #009c8a);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.8), 0 3px 6px rgba(0,0,0,0.6);
+    }
+    #knob-aim {
+      background: radial-gradient(circle at 35% 32%, #fff3b0, #ff2a9d 58%, #b50068);
+      box-shadow: 0 0 14px rgba(255, 0, 153, 0.85), 0 3px 6px rgba(0,0,0,0.6);
     }
 
-    /* ===== TITLE SCREEN (90s VHS B-MOVIE COVER) ===== */
-    #title-screen {
-      position: fixed; inset: 0; z-index: 30;
+    /* Ergonomic circular DASH button clearly above right FIRE stick */
+    #btn-dash-mobile {
+      position: absolute;
+      right: calc(24px + env(safe-area-inset-right));
+      bottom: calc(228px + env(safe-area-inset-bottom));
+      width: 60px; height: 60px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ff6ec7, #ff0088 65%, #a8005b);
+      color: #fff; border: 2.5px solid #ffe135;
+      font-family: 'Arial Black', 'PingFang SC', sans-serif;
+      font-size: 11px; font-weight: 900; line-height: 1.1;
+      pointer-events: auto; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(42, 20, 78, 0.88), rgba(10, 7, 22, 0.96));
-      padding: 18px; overflow-y: auto;
+      box-shadow: 0 0 18px rgba(255, 0, 153, 0.55), 0 4px 0 #140e1c;
+      transition: transform 0.08s, opacity 0.12s;
+    }
+    #btn-dash-mobile span { font-size: 9px; color: #ffe135; font-family: monospace; letter-spacing: 0.8px; }
+    #btn-dash-mobile:active, #btn-dash-mobile.pressed { transform: scale(0.92); }
+    #btn-dash-mobile.cooldown { opacity: 0.48; filter: grayscale(0.5); }
+
+    /* ===== TITLE SCREEN (PORTRAIT-FIRST 90s VHS COVER) ===== */
+    #title-screen {
+      position: absolute; inset: 0; z-index: 30;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 28%, rgba(46, 18, 86, 0.86), rgba(10, 7, 22, 0.96));
+      padding: 16px 14px; overflow-y: auto;
     }
     .vhs-badge {
-      background: #ffe135; color: #140e1c; padding: 4px 12px; border-radius: 4px;
-      font-family: monospace; font-size: 13px; font-weight: 900; letter-spacing: 2px;
-      border: 2px solid #140e1c; margin-bottom: 10px;
+      background: #ffe135; color: #140e1c; padding: 3px 10px; border-radius: 4px;
+      font-family: monospace; font-size: 11px; font-weight: 900; letter-spacing: 1px;
+      border: 2px solid #140e1c; margin-bottom: 8px; text-align: center;
     }
     .logo-title {
-      font-size: clamp(32px, 6.2vw, 66px); text-align: center; line-height: 1.02;
+      font-size: clamp(28px, 8.2vw, 46px); text-align: center; line-height: 1.02;
       color: #39ff14;
-      text-shadow: 4px 4px 0 #ff0099, 7px 7px 0 #140e1c;
-      letter-spacing: 2px; margin-bottom: 6px;
+      text-shadow: 3px 3px 0 #ff0099, 6px 6px 0 #140e1c;
+      letter-spacing: 1.5px; margin-bottom: 6px;
     }
     .logo-sub {
-      font-size: clamp(13px, 2vw, 18px); color: #00f5d4; text-align: center;
+      font-size: 12px; color: #00f5d4; text-align: center;
       font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-weight: 700;
-      margin-bottom: 18px; text-shadow: 2px 2px 0 #000;
+      margin-bottom: 14px; text-shadow: 1px 1px 0 #000; line-height: 1.4;
     }
     .play-cta {
       background: linear-gradient(180deg, #ff2a85, #d90429);
-      color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-      padding: 13px 38px; border-radius: 12px; border: 4px solid #140e1c;
-      box-shadow: 0 0 0 3px #ffe135, 6px 6px 0 #140e1c;
-      cursor: pointer; margin-bottom: 20px; transition: transform 0.12s;
+      color: #fff; border: 3px solid #140e1c;
+      box-shadow: 0 0 0 2px #ffe135, 5px 5px 0 #140e1c;
+      font-size: 18px; padding: 10px 28px; border-radius: 12px;
+      cursor: pointer; letter-spacing: 1px; margin-bottom: 14px;
+      font-family: 'Arial Black', 'PingFang SC', sans-serif; font-weight: 900;
+      transition: transform 0.1s;
     }
     .play-cta:hover { transform: scale(1.04); }
+    .play-cta:active { transform: translateY(2px); }
+
     .tape-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(128px, 165px));
-      gap: 10px; max-width: 96vw; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 7px; width: 100%; max-width: 390px; margin-bottom: 12px;
+    }
+    body.widescreen-mode .tape-grid {
+      grid-template-columns: repeat(5, 1fr); max-width: 920px;
     }
     .tape-card {
-      background: rgba(20, 14, 38, 0.92); border: 3px solid #38bdf8;
-      border-radius: 10px; padding: 10px; cursor: pointer; text-align: left;
-      box-shadow: 4px 4px 0 #140e1c; transition: transform 0.12s, border-color 0.12s;
+      background: rgba(18, 14, 38, 0.92); border: 2px solid #00f5d4;
+      border-radius: 8px; padding: 7px 8px; cursor: pointer; text-align: left;
+      box-shadow: 3px 3px 0 #140e1c; transition: transform 0.1s, border-color 0.1s;
     }
-    .tape-card:hover { transform: translateY(-4px); border-color: #ffe135; }
-    .tape-num { font-family: monospace; font-size: 11px; color: #ff0099; font-weight: 900; }
-    .tape-title { font-size: 14px; color: #fff; margin: 4px 0 3px; }
-    .tape-desc { font-size: 11px; color: #94a3b8; font-family: sans-serif; }
-    .controls-hint {
-      font-family: monospace; font-size: 12px; color: #cbd5e1; text-align: center;
-      background: rgba(0,0,0,0.45); padding: 8px 14px; border-radius: 8px;
-      max-width: 760px; line-height: 1.5;
-    }
+    .tape-card:last-child { grid-column: span 2; }
+    body.widescreen-mode .tape-card:last-child { grid-column: span 1; }
+    .tape-card:hover { transform: translateY(-2px); border-color: #ffe135; }
+    .tape-num { font-family: monospace; font-size: 10px; color: #ffe135; }
+    .tape-title { font-size: 13px; color: #fff; margin: 2px 0; font-family: 'PingFang SC', sans-serif; font-weight: 900; }
+    .tape-desc { font-size: 10px; color: #94a3b8; font-family: 'PingFang SC', sans-serif; line-height: 1.25; }
 
-    /* ===== OVERLAYS (Stage Clear / Game Over / Pause / Victory) ===== */
+    .controls-hint {
+      max-width: 390px; width: 100%; text-align: center; font-size: 11px; line-height: 1.5;
+      color: #cbd5e1; font-family: 'PingFang SC', monospace;
+      background: rgba(10, 8, 22, 0.72); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px; padding: 7px 10px;
+    }
+    .controls-hint b { color: #ffe135; }
+
+    /* ===== MODAL OVERLAY ===== */
     .overlay-modal {
-      position: fixed; inset: 0; z-index: 40;
+      position: absolute; inset: 0; z-index: 35;
       display: none; align-items: center; justify-content: center;
-      background: rgba(10, 7, 22, 0.82); padding: 20px;
+      background: rgba(10, 6, 20, 0.78); padding: 16px;
     }
     .overlay-modal.open { display: flex; }
+    .btn-primary, .btn-secondary {
+      background: #ff0099; color: #fff; border: 2px solid #140e1c;
+      box-shadow: 3px 3px 0 #140e1c; border-radius: 8px;
+      padding: 9px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .btn-secondary { background: #334155; }
     .modal-box {
-      background: #181130; border: 4px solid #ffe135; border-radius: 14px;
-      box-shadow: 8px 8px 0 #140e1c; padding: 24px 30px; max-width: 460px; width: 100%;
-      text-align: center;
+      background: #17102c; border: 3px solid #140e1c;
+      box-shadow: 0 0 0 2.5px #00f5d4, 6px 6px 0 #140e1c;
+      border-radius: 14px; padding: 20px 18px; width: min(360px, 92%); text-align: center;
     }
-    .modal-title { font-size: 30px; color: #39ff14; text-shadow: 3px 3px 0 #140e1c; margin-bottom: 10px; }
-    .modal-body { font-family: sans-serif; font-size: 15px; color: #e2e8f0; margin-bottom: 18px; line-height: 1.6; }
+    .modal-title { font-size: 24px; color: #39ff14; text-shadow: 2px 2px 0 #ff0099; margin-bottom: 8px; }
+    .modal-body { font-size: 13px; color: #e2e8f0; line-height: 1.6; margin-bottom: 16px; font-family: 'PingFang SC', sans-serif; }
     .modal-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: #ff0099; color: #fff; border: 3px solid #140e1c; border-radius: 9px;
-      padding: 10px 22px; font-size: 16px; font-weight: 900; cursor: pointer;
+    .modal-btn {
+      background: #ff0099; color: #fff; border: 2px solid #140e1c;
+      box-shadow: 3px 3px 0 #140e1c; border-radius: 8px;
+      padding: 9px 18px; font-size: 14px; font-weight: 900; cursor: pointer;
     }
-    .btn-secondary {
-      background: #334155; color: #fff; border: 3px solid #140e1c; border-radius: 9px;
-      padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-
-    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
-
-    /* Responsive Mobile Portrait */
-    @media (max-width: 780px) {
-      .tape-grid { grid-template-columns: repeat(2, minmax(135px, 1fr)); }
-      #hud-tl { top: 6px; left: 6px; min-width: 0; width: 47vw; max-width: 182px; padding: 5px 7px; gap: 4px; }
-      .hp-hearts { font-size: 12px; letter-spacing: 0; }
-      .score-pill { font-size: 11px; }
-      .weapon-readout { font-size: 11px; gap: 4px; }
-      .weapon-badge { font-size: 10px; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; }
-      .ammo-num { font-size: 12px; }
-      .keys-row { font-size: 10px; gap: 4px; }
-      #hud-tr { top: 6px; right: 6px; gap: 4px; }
-      .radar-wrap { padding: 5px 6px; gap: 6px; }
-      #radar-canvas { width: 64px; height: 64px; }
-      .stage-meta { min-width: 68px; gap: 2px; }
-      .tape-tag { font-size: 9px; padding: 1px 4px; }
-      .stage-name { font-size: 10px; }
-      .saved-counter { font-size: 12px; }
-      .portal-status { font-size: 9px; padding: 1px 4px; }
-      .icon-btn { padding: 4px 7px; font-size: 12px; }
-      #toast-banner { top: 116px; max-width: 90vw; white-space: normal; text-align: center; font-size: 13px; padding: 5px 12px; }
-      #weapon-strip { bottom: 6px; padding: 4px 5px; }
-      .w-slot { width: 44px; min-width: 44px; height: 42px; }
-    }
+    .modal-btn.sec { background: #334155; }
   </style>
-  <script type="module" crossorigin src="./assets/index-C4Ti5xR5.js"></script>
+  <script type="module" crossorigin src="./assets/index-Db5iEJ1a.js"></script>
 </head>
 <body>
-  <canvas id="game-canvas"></canvas>
+  <div id="arcade-shell">
+    <div id="arcade-stage">
+      <canvas id="game-canvas"></canvas>
 
-  <!-- CORNER HUD -->
-  <div id="hud">
-    <div id="hud-tl" class="hud-panel">
-      <div class="hp-row">
-        <span id="hp-hearts" class="hp-hearts">❤️❤️❤️❤️❤️</span>
-        <span id="score-val" class="score-pill">000000</span>
-      </div>
-      <div class="weapon-readout">
-        <span id="active-weapon-icon">🔫</span>
-        <span id="active-weapon-name" class="weapon-badge">水枪 Super Soaker</span>
-        <span id="active-weapon-ammo" class="ammo-num">∞</span>
-      </div>
-      <div class="keys-row">
-        <span>钥匙:</span>
-        <span id="key-gold" class="key-chip">🔑 金</span>
-        <span id="key-cyan" class="key-chip">🔑 青</span>
-        <span id="enemy-count" style="margin-left:auto;color:#ff6b9d;">👾 0</span>
-      </div>
-    </div>
-
-    <div id="boss-bar-wrap">
-      <div id="boss-label">🛸 火星母舰霸主 MARTIAN OVERLORD</div>
-      <div id="boss-bar-bg"><div id="boss-bar-fill"></div></div>
-    </div>
-
-    <div id="hud-tr">
-      <div class="hud-panel radar-wrap">
-        <div class="stage-meta">
-          <span id="tape-tag" class="tape-tag">TAPE 01</span>
-          <span id="stage-name" class="stage-name">鬼影郊区</span>
-          <span id="saved-counter" class="saved-counter">救出 0/10</span>
-          <span id="portal-status" class="portal-status">传送门未开启</span>
+      <!-- IN-GAME HUD -->
+      <div id="hud">
+        <div id="hud-tl" class="hud-panel">
+          <div class="hp-row">
+            <div id="hp-hearts" class="hp-hearts">❤️❤️❤️❤️❤️</div>
+            <div id="score-val" class="score-pill">000000</div>
+          </div>
+          <div class="weapon-readout">
+            <span id="active-weapon-icon">🔫</span>
+            <span id="active-weapon-name" class="weapon-badge">水枪</span>
+            <span id="active-weapon-ammo" class="ammo-num">∞</span>
+          </div>
+          <div class="keys-row">
+            <span id="key-gold" class="key-chip">🔑金</span>
+            <span id="key-cyan" class="key-chip">🔑青</span>
+            <span id="enemy-count" style="margin-left:auto;color:#ff6ec7;font-weight:900;">👾0</span>
+          </div>
         </div>
-        <canvas id="radar-canvas" width="112" height="112"></canvas>
+
+        <div id="boss-bar-wrap">
+          <div id="boss-label">🛸 MARTIAN OVERLORD · 火星母舰霸主</div>
+          <div id="boss-bar-bg"><div id="boss-bar-fill"></div></div>
+        </div>
+
+        <div id="hud-tr">
+          <div class="hud-panel radar-wrap">
+            <div class="stage-meta">
+              <span id="tape-tag" class="tape-tag">TAPE 01</span>
+              <span id="stage-name" class="stage-name">鬼影郊区</span>
+              <span id="saved-counter" class="saved-counter">救出 0/10</span>
+              <span id="portal-status" class="portal-status">传送门未开启</span>
+            </div>
+            <canvas id="radar-canvas" width="96" height="96"></canvas>
+          </div>
+          <div class="hud-btns">
+            <button id="btn-layout" class="icon-btn" title="切换竖屏/宽屏">📱竖屏</button>
+            <button id="btn-mute" class="icon-btn" title="静音 (M)">🔊</button>
+            <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+          </div>
+        </div>
+
+        <div id="toast-banner"></div>
+        <div id="weapon-strip"></div>
       </div>
-      <div class="hud-btns">
-        <button id="btn-mute" class="icon-btn" title="静音 (M)">🔊</button>
-        <button id="btn-fs" class="icon-btn" title="全屏">⛶</button>
-        <button id="btn-pause" class="icon-btn" title="暂停 (P)">⏸</button>
+
+      <!-- DUAL-STICK CONTROLS (Portrait Default: Mobile + Desktop 9:16 Frame) -->
+      <div id="dual-stick-controls">
+        <div id="stick-move" class="stick-base">
+          <div id="knob-move" class="stick-knob"></div>
+          <span class="stick-label">MOVE</span>
+        </div>
+        <div id="stick-aim" class="stick-base">
+          <div id="knob-aim" class="stick-knob"></div>
+          <span class="stick-label">FIRE</span>
+        </div>
+        <button id="btn-dash-mobile" title="闪避 (Space)">闪避<span>DASH</span></button>
       </div>
-    </div>
 
-    <div id="toast-banner"></div>
-    <div id="weapon-strip"></div>
-  </div>
+      <!-- TITLE SCREEN -->
+      <div id="title-screen">
+        <div class="vhs-badge">📼 1993 HI-FI · 竖屏双摇杆 HD-2D</div>
+        <h1 class="logo-title">ZOMBIES ATE<br/>MY BLOCK!</h1>
+        <div class="logo-sub">僵尸吃掉了我的邻居 · 5大B级片关卡 · 30种怪物 · 10位邻居 · 10把日常武器</div>
+        <button id="btn-start-campaign" class="play-cta">▶ 开始救邻居！PLAY</button>
+        <div id="tape-grid" class="tape-grid"></div>
+        <div class="controls-hint">
+          <b>双摇杆:</b> 左半屏滑动 <b>MOVE</b> 移动 · 右半屏滑动 <b>FIRE</b> 瞄准自动开火 · 点 <b>闪避</b> 冲刺<br/>
+          <b>PC兼容:</b> WASD移动 · 鼠标瞄准射击/拖摇杆 · 空格闪避 · 1~0/滚轮切武器
+        </div>
+      </div>
 
-  <!-- MOBILE DUAL-STICK CONTROLS -->
-  <div id="mobile-controls">
-    <div id="stick-move" class="stick-zone"><div id="knob-move" class="stick-knob"></div></div>
-    <div id="stick-aim" class="stick-zone"><div id="knob-aim" class="stick-knob"></div></div>
-    <button id="btn-dash-mobile">闪避</button>
-  </div>
-
-  <!-- TITLE SCREEN -->
-  <div id="title-screen">
-    <div class="vhs-badge">📼 1993 HI-FI STEREO · HD-2D VOXEL B-MOVIE EDITION</div>
-    <h1 class="logo-title">ZOMBIES ATE MY BLOCK!</h1>
-    <div class="logo-sub">僵尸吃掉了我的邻居 · 5大B级片关卡 · 29+怪物 · 10种邻居 · 10把日常虎逼武器</div>
-    <button id="btn-start-campaign" class="play-cta">▶ 开始救邻居！PLAY</button>
-    <div id="tape-grid" class="tape-grid"></div>
-    <div class="controls-hint">
-      <b>PC操作:</b> WASD/方向键移动 · 鼠标瞄准左键射击 · 空格/右键闪避 · 1~0/滚轮/Q,E切武器 · M静音 · P暂停<br/>
-      <b>手机操作:</b> 左摇杆移动 · 右摇杆瞄准自动开火 · 点击底部武器栏切换 · 救出所有存活邻居开启传送门！
-    </div>
-  </div>
-
-  <!-- MODAL OVERLAY -->
-  <div id="overlay-modal" class="overlay-modal">
-    <div class="modal-box">
-      <div id="modal-title" class="modal-title">STAGE CLEAR!</div>
-      <div id="modal-body" class="modal-body"></div>
-      <div id="modal-btns" class="modal-btns"></div>
+      <!-- MODAL OVERLAY -->
+      <div id="overlay-modal" class="overlay-modal">
+        <div class="modal-box">
+          <div id="modal-title" class="modal-title">STAGE CLEAR!</div>
+          <div id="modal-body" class="modal-body"></div>
+          <div id="modal-btns" class="modal-btns"></div>
+        </div>
+      </div>
     </div>
   </div>
 
