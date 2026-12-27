@@ -659,7 +659,7 @@
     }
 
     /* ================================================================
-       DUAL-STICK CONTROLS: REAL PNG VCR JOG-SHUTTLE DIALS & REC/DASH
+       DUAL-STICK CONTROLS: REAL PNG VCR JOG-SHUTTLE DIALS
        ================================================================ */
     #dual-stick-controls {
       position: absolute;
@@ -712,45 +712,6 @@
       border: 1px solid #444454;
       border-radius: 2px;
       pointer-events: none;
-    }
-
-    /* Real Physical Crimson Square VCR REC / DASH Push-Button */
-    #btn-dash-mobile {
-      position: absolute;
-      right: 18px;
-      bottom: 120px;
-      width: 66px; height: 66px;
-      border: none;
-      border-radius: 8px;
-      pointer-events: auto;
-      cursor: pointer;
-      background: url('./ui/btn-dash-rec.png') center / 100% 100% no-repeat;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.85));
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 900;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.05;
-      letter-spacing: 0.4px;
-      transition: transform 0.06s ease;
-    }
-    #btn-dash-mobile span {
-      font-size: 8.5px;
-      color: #ffe8c7;
-      letter-spacing: 0.8px;
-      margin-top: 1px;
-    }
-    #btn-dash-mobile.pressed {
-      transform: translateY(2px) scale(0.96);
-    }
-    #btn-dash-mobile.cooldown {
-      opacity: 0.45;
-      filter: grayscale(0.7) drop-shadow(0 3px 6px rgba(0,0,0,0.7));
     }
 
     /* ================================================================
@@ -1253,7 +1214,7 @@
       transform: translateY(1px);
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-uCcA4rX5.js"></script>
+  <script type="module" crossorigin src="./assets/index-CAPuEn1k.js"></script>
 </head>
 <body>
   <div id="arcade-shell">
@@ -1328,7 +1289,7 @@
           <div id="weapon-strip"></div>
         </div>
 
-        <!-- DUAL-STICK CONTROLS: REAL PNG VCR JOG-SHUTTLE DIALS & REC/DASH -->
+        <!-- DUAL-STICK CONTROLS: REAL PNG VCR JOG-SHUTTLE DIALS -->
         <div id="dual-stick-controls">
           <div id="stick-move" class="stick-base">
             <div id="knob-move" class="stick-knob"></div>
@@ -1338,7 +1299,6 @@
             <div id="knob-aim" class="stick-knob"></div>
             <span class="stick-label">FIRE</span>
           </div>
-          <button id="btn-dash-mobile" title="闪避 (Space)">● 闪避<span>DASH</span></button>
         </div>
 
         <!-- TITLE SCREEN: PHYSICAL VHS HERO CASSETTE + 「开始游玩」 RED GLOW COIL + RENTAL SHELF -->
@@ -1390,7 +1350,7 @@
           <div id="tape-grid" class="tape-grid"></div>
 
           <div class="controls-hint">
-            <b>双摇杆:</b> 左轮盘 <b>MOVE</b> · 右轮盘 <b>FIRE</b> · 红键 <b>● 闪避</b> ｜ <b>PC:</b> WASD · 鼠标 · 空格 · 1~0 · <b>N</b>切带
+            <b>双摇杆:</b> 左轮盘 <b>MOVE</b> · 右轮盘 <b>FIRE</b> ｜ <b>PC:</b> WASD · 鼠标 · 1~0 · <b>N</b>切带
           </div>
         </div>
 
