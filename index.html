@@ -390,6 +390,17 @@
       color: #f4f6f0;
       font-weight: 900;
     }
+    .pet-chip {
+      display: none;
+      padding: 1px 5px;
+      border: 1px solid #ffb833;
+      background: rgba(58, 34, 6, 0.85);
+      color: #ffd56b;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-shadow: 0 0 6px rgba(255, 184, 51, 0.55);
+    }
+    .pet-chip.active { display: inline-block; }
     #enemy-count {
       color: var(--osd-red);
       font-weight: 900;
@@ -1242,7 +1253,7 @@
       transform: translateY(1px);
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-58eMMerj.js"></script>
+  <script type="module" crossorigin src="./assets/index-CiXbHDy_.js"></script>
 </head>
 <body>
   <div id="arcade-shell">
@@ -1283,6 +1294,7 @@
               <span id="key-gold" class="key-chip">KEY-G</span>
               <span id="key-cyan" class="key-chip">KEY-C</span>
               <span id="enemy-count">HOSTILES 00</span>
+              <span id="pet-count" class="pet-chip">CATS 0</span>
             </div>
           </div>
 

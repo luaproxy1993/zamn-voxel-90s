@@ -1,0 +1,17 @@
+{
+  "file": "pets.png",
+  "cellW": 128,
+  "cellH": 128,
+  "frames": 4,
+  "rows": 8,
+  "keys": {
+    "laowu": 0,
+    "maodie": 1,
+    "oiia": 2,
+    "popcat": 3,
+    "huhcat": 4,
+    "smudge": 5,
+    "polite": 6,
+    "crying": 7
+  }
+}
