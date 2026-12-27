@@ -4,11 +4,13 @@
     "cellW": 64,
     "cellH": 64,
     "frames": 4,
-    "rows": 3,
+    "rows": 5,
     "keys": {
       "side": 0,
       "down": 1,
-      "up": 2
+      "up": 2,
+      "downRight": 3,
+      "upRight": 4
     }
   },
   "boss": {
