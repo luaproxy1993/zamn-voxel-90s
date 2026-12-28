@@ -26,6 +26,7 @@
       --osd-amber: #ffcf4d;
       --osd-red: #ff4c44;
       --mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+      --xhs-top-offset: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
       --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
     }
 
@@ -225,7 +226,7 @@
 
     /* Top-Left Hardware Cassette HP + VCR OSD Block */
     #hud-tl {
-      position: absolute; top: 6px; left: 6px;
+      position: absolute; top: calc(6px + var(--xhs-top-offset)); left: 6px;
       display: flex; flex-direction: column; gap: 3px;
       pointer-events: none;
       max-width: 55%;
@@ -409,7 +410,7 @@
 
     /* Top-Right Curved-Glass CRT Radar Monitor & VCR Mini-Buttons */
     #hud-tr {
-      position: absolute; top: 6px; right: 6px;
+      position: absolute; top: calc(6px + var(--xhs-top-offset)); right: 6px;
       display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
       pointer-events: auto;
     }
@@ -562,7 +563,7 @@
        ================================================================ */
     #weapon-strip {
       position: absolute;
-      bottom: 5px; left: 5px; right: 5px;
+      bottom: calc(5px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); left: 5px; right: 5px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 3px;
@@ -663,16 +664,14 @@
        ================================================================ */
     #dual-stick-controls {
       position: absolute;
-      left: 0; right: 0;
-      bottom: 106px;
-      height: 185px;
+      top: 0; right: 0; bottom: 0; left: 0;
       pointer-events: none;
-      z-index: 14;
+      z-index: 16;
     }
 
     .stick-base {
       position: absolute;
-      bottom: 4px;
+      bottom: calc(114px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
       width: 106px; height: 106px;
       border-radius: 50%;
       pointer-events: auto;
@@ -1214,7 +1213,7 @@
       transform: translateY(1px);
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-C3y5k0Za.js"></script>
+  <script type="module" crossorigin src="./assets/index-D8Z7q6kQ.js"></script>
 </head>
 <body>
   <div id="arcade-shell">
